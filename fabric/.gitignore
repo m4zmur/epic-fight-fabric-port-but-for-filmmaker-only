@@ -1,0 +1,39 @@
+# eclipse
+bin
+*.launch
+.settings
+.metadata
+.classpath
+.project
+
+# idea
+out
+*.ipr
+*.iws
+*.iml
+.idea
+
+# gradle
+build
+.gradle
+
+# other
+eclipse
+run
+run-data
+epicskins
+ServerCommunicationHelper
+
+# Files from Forge MDK
+forge*changelog.txt
+
+# Local tool caches and scratch (added 2026-09-18; never commit)
+.codex-tmp/
+diagnostics/
+.vscode/
+cfr.jar
+# Punchy is All Rights Reserved; local reference only
+punchy/
+punchy.jar
+punchy_*.txt
+punchy_versions.json

@@ -1,0 +1,29 @@
+# ---- Gradle / Fabric Loom ----
+fabric/.gradle/
+fabric/build/
+fabric/.loom/
+fabric/out/
+fabric/bin/
+fabric/.project
+fabric/.classpath
+fabric/.settings/
+fabric/.factorypath
+
+# ---- Dev runtime (world, logs, downloaded assets) ----
+fabric/run/
+fabric/*.log
+
+# ---- Local reference trees & backups (large, third-party) ----
+reference/
+backup-20.14.17/
+
+# ---- Built artifacts (share via GitHub Releases, not the repo) ----
+dist/*.jar
+
+# ---- IDE / OS ----
+.idea/
+*.iml
+.vscode/
+*.swp
+Thumbs.db
+desktop.ini
