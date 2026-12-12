@@ -62,7 +62,7 @@ The 1.21.1 build includes the previously ported Nightfall add-on:
 - Scythe / Yamato animations, skills, Blood Power, Shadow Step
 - Custom particles, sounds, item skins and 3D WeaponRenderer meshes
 
-Details: `NIGHTFALL_PORT.md`, performance notes: `OPTIMASI.md`.
+Details: `NIGHTFALL_PORT.md`.
 
 ## Verification
 
