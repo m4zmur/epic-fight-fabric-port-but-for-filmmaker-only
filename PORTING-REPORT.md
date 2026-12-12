@@ -13,7 +13,6 @@ Personal-use Fabric port of **Epic Fight 21.17.3** for Minecraft **1.21.1**.
 
 ```bat
 set JAVA_HOME=C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot
-cd fabric-1.21.1
 gradlew.bat build
 ```
 

@@ -16,7 +16,7 @@ by the Epic Fight Team, so they are *not* included here. Only the code is shared
 >
 > A fresh clone has no `assets/` folder: it compiles fine, but the jar will have no
 > textures, sounds or animations. If you have the ARR assets, drop them into
-> `fabric-1.21.1/src/main/resources/assets/` locally before building.
+> `src/main/resources/assets/` locally before building.
 
 ---
 
@@ -29,7 +29,7 @@ Fabric port based on the community 1.21.1 port `remmaou/EpicFight`
 - Requires **Fabric API 0.116.11+1.21.1**
 - **Forge Config API Port 21.1.6 is bundled** inside the jar (jar-in-jar)
 - Optional: Mod Menu for the in-game config screen
-- Build output: `fabric-1.21.1/build/libs/epicfight-fabric-21.17.3-fabric.1.jar`
+- Build output: `build/libs/epicfight-fabric-21.17.3-fabric.1.jar`
 - Client startup and world load verified locally (integrated server); see issue #1
 - Includes the Nightfall add-on: Crimson Moon scythe, Shadow, Yamato, skills,
   animations, particles and 3D weapon meshes
@@ -38,7 +38,6 @@ Fabric port based on the community 1.21.1 port `remmaou/EpicFight`
 
 ```bat
 set JAVA_HOME=C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot
-cd fabric-1.21.1
 gradlew.bat build
 ```
 
@@ -49,7 +48,7 @@ Optional compat modules: `gradlew.bat build -Pcompat=iris,playeranimator,firstpe
 - The upstream port had never been compiled by its author; the first build here
   needed two compile fixes (Nightfall data-key registry name, missing `LOCKON_ROTATE`
   entity state) plus one runtime fix (three animation builders sharing the `efn`
-  namespace). Details in [`fabric-1.21.1/PORTING-REPORT.md`](fabric-1.21.1/PORTING-REPORT.md).
+  namespace). Details in [`PORTING-REPORT.md`](PORTING-REPORT.md).
 - **Dedicated servers are not supported yet.** Common classes still reference client
   classes (`LocalPlayer`), which Fabric rejects in a server environment. Singleplayer
   and LAN worlds (integrated server) are unaffected.
@@ -60,17 +59,20 @@ Optional compat modules: `gradlew.bat build -Pcompat=iris,playeranimator,firstpe
 
 | Path | Contents |
 |---|---|
-| `fabric-1.21.1/` | 1.21.1 Gradle project |
+| `.` (repo root) | The 1.21.1 Gradle project — build from here |
+| `src/` | Mod source (Java + resources) |
+| `libs/` | Local dependency jars |
 | `tools/` | Helper scripts (MC asset download, source grab) |
-| `fabric-1.21.1/PORTING-REPORT.md` | 1.21.1 porting report |
-| `fabric-1.21.1/NIGHTFALL_PORT.md` | Nightfall weapons port notes |
+| `PORTING-REPORT.md` | 1.21.1 porting report |
+| `NIGHTFALL_PORT.md` | Nightfall weapons port notes |
+| `README-UPSTREAM.md` | Upstream Epic Fight README |
 
 ## Legal
 
 - Java source is derived from the official Epic Fight sources, licensed **GPLv3** —
-  see `fabric-1.21.1/LICENSE`.
+  see `LICENSE`.
 - **All assets** (textures, models, sounds, animations, native libs) are
-  **All Rights Reserved** by the Epic Fight Team — see `fabric-1.21.1/LICENSE-ASSETS`.
+  **All Rights Reserved** by the Epic Fight Team — see `LICENSE-ASSETS`.
   They are not part of this repository and are not attached to the releases.
 - Release pages are kept as a progress record only. Want to try a build?
   DM **mura#5666** (`murawashere`) on Discord.
@@ -99,7 +101,7 @@ Epic Fight Team, jadi *tidak* disertakan di sini. Yang dibagikan cuma kodenya.
 >
 > Clone baru tidak punya folder `assets/`: kodenya tetap bisa dikompilasi, tapi jar-nya
 > tanpa tekstur, suara, atau animasi. Kalau punya aset ARR-nya, taruh lokal di
-> `fabric-1.21.1/src/main/resources/assets/` sebelum build.
+> `src/main/resources/assets/` sebelum build.
 
 ## Epic Fight 21.17.3 — Minecraft 1.21.1
 
@@ -110,7 +112,7 @@ diperbaiki dan diverifikasi secara lokal di repo ini.
 - Wajib **Fabric API 0.116.11+1.21.1**
 - **Forge Config API Port 21.1.6 sudah dibundel** di dalam jar (jar-in-jar)
 - Opsional: Mod Menu untuk layar config di dalam game
-- Hasil build: `fabric-1.21.1/build/libs/epicfight-fabric-21.17.3-fabric.1.jar`
+- Hasil build: `build/libs/epicfight-fabric-21.17.3-fabric.1.jar`
 - Startup client dan load dunia sudah diverifikasi lokal (integrated server); lihat issue #1
 - Termasuk add-on Nightfall: sabit Crimson Moon, Shadow, Yamato, skill, animasi,
   partikel, dan mesh senjata 3D
@@ -119,7 +121,6 @@ diperbaiki dan diverifikasi secara lokal di repo ini.
 
 ```bat
 set JAVA_HOME=C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot
-cd fabric-1.21.1
 gradlew.bat build
 ```
 
@@ -130,7 +131,7 @@ Modul kompat opsional: `gradlew.bat build -Pcompat=iris,playeranimator,firstpers
 - Port upstream belum pernah dikompilasi oleh pembuatnya; build pertama di sini butuh
   dua perbaikan kompilasi (nama registry data-key Nightfall, `LOCKON_ROTATE` entity state
   yang hilang) plus satu perbaikan runtime (tiga animation builder memakai namespace `efn`
-  yang sama). Detail di [`fabric-1.21.1/PORTING-REPORT.md`](fabric-1.21.1/PORTING-REPORT.md).
+  yang sama). Detail di [`PORTING-REPORT.md`](PORTING-REPORT.md).
 - **Dedicated server belum didukung.** Kelas common masih mereferensikan kelas client
   (`LocalPlayer`), yang ditolak Fabric di environment server. Dunia singleplayer dan LAN
   (integrated server) tidak terpengaruh.
@@ -141,17 +142,20 @@ Modul kompat opsional: `gradlew.bat build -Pcompat=iris,playeranimator,firstpers
 
 | Path | Isi |
 |---|---|
-| `fabric-1.21.1/` | Proyek Gradle 1.21.1 |
+| `.` (root repo) | Proyek Gradle 1.21.1 — build dari sini |
+| `src/` | Source mod (Java + resources) |
+| `libs/` | Jar dependency lokal |
 | `tools/` | Skrip bantu (download aset MC, ambil source) |
-| `fabric-1.21.1/PORTING-REPORT.md` | Laporan porting 1.21.1 |
-| `fabric-1.21.1/NIGHTFALL_PORT.md` | Catatan port senjata Nightfall |
+| `PORTING-REPORT.md` | Laporan porting 1.21.1 |
+| `NIGHTFALL_PORT.md` | Catatan port senjata Nightfall |
+| `README-UPSTREAM.md` | README asli Epic Fight |
 
 ## Legal
 
 - Source Java diturunkan dari source resmi Epic Fight, lisensi **GPLv3** —
-  lihat `fabric-1.21.1/LICENSE`.
+  lihat `LICENSE`.
 - **Semua aset** (tekstur, model, suara, animasi, native lib) berstatus
-  **All Rights Reserved** milik Epic Fight Team — lihat `fabric-1.21.1/LICENSE-ASSETS`.
+  **All Rights Reserved** milik Epic Fight Team — lihat `LICENSE-ASSETS`.
   Asetnya tidak ada di repo ini dan tidak dilampirkan di release.
 - Halaman release hanya catatan progres. Kalau mau coba build-nya, DM **mura#5666**
   (`murawashere`) di Discord.
