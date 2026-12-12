@@ -2,8 +2,8 @@ package yesman.epicfight.registry;
 
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
-import yesman.epicfight.platform.fabric.shim.registries.DeferredRegister;
-import yesman.epicfight.platform.fabric.shim.registries.RegistryBuilder;
+import yesman.epicfight.platform.fabric.registry.DeferredRegister;
+import yesman.epicfight.platform.fabric.registry.RegistryBuilder;
 import yesman.epicfight.EpicFight;
 import yesman.epicfight.api.animation.SynchedAnimationVariableKey;
 import yesman.epicfight.api.ex_cap.data.Moveset;

@@ -38,7 +38,7 @@ import yesman.epicfight.data.loot.EpicFightLootTables;
 import yesman.epicfight.data.loot.OnSkillBookDroppedByEntity;
 import yesman.epicfight.main.EpicFightExtensions;
 import yesman.epicfight.platform.fabric.FabricReloadListener;
-import yesman.epicfight.platform.fabric.shim.event.LootTableLoadEvent;
+import yesman.epicfight.platform.fabric.event.LootTableLoadEvent;
 import yesman.epicfight.registry.EpicFightRegistries;
 import yesman.epicfight.registry.entries.EpicFightCreativeTabs;
 import yesman.epicfight.registry.entries.EpicFightItems;

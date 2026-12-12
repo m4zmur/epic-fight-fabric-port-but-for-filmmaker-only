@@ -3,7 +3,7 @@ package yesman.epicfight.nightfall;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.particles.SimpleParticleType;
 import yesman.epicfight.particle.HitParticleType;
-import yesman.epicfight.platform.fabric.shim.registries.DeferredHolder;
+import yesman.epicfight.platform.fabric.registry.DeferredHolder;
 
 public final class NightfallParticles {
 	private NightfallParticles() {}

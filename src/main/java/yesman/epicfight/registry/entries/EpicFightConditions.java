@@ -4,8 +4,8 @@ import java.util.NoSuchElementException;
 import java.util.function.Supplier;
 
 import net.minecraft.resources.ResourceLocation;
-import yesman.epicfight.platform.fabric.shim.registries.DeferredHolder;
-import yesman.epicfight.platform.fabric.shim.registries.DeferredRegister;
+import yesman.epicfight.platform.fabric.registry.DeferredHolder;
+import yesman.epicfight.platform.fabric.registry.DeferredRegister;
 import yesman.epicfight.data.conditions.Condition;
 import yesman.epicfight.data.conditions.entity.HealthPoint;
 import yesman.epicfight.data.conditions.entity.OffhandItemCategory;

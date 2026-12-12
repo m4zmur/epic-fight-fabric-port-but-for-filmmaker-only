@@ -2,7 +2,7 @@ package yesman.epicfight.nightfall;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
-import yesman.epicfight.platform.fabric.shim.registries.DeferredHolder;
+import yesman.epicfight.platform.fabric.registry.DeferredHolder;
 
 public final class NightfallSounds {
 	private NightfallSounds() {}

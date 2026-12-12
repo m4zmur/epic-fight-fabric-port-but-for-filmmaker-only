@@ -23,7 +23,7 @@ import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.*;
-import yesman.epicfight.platform.fabric.shim.clientevent.ViewportEvent;
+import yesman.epicfight.api.client.event.types.platform.ViewportEvent;
 import net.minecraft.world.entity.boss.EnderDragonPart;
 import org.apache.commons.lang3.mutable.MutableBoolean;
 import org.jetbrains.annotations.ApiStatus;

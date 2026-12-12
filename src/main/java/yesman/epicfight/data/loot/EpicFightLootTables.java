@@ -8,7 +8,7 @@ import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
-import yesman.epicfight.platform.fabric.shim.event.LootTableLoadEvent;
+import yesman.epicfight.platform.fabric.event.LootTableLoadEvent;
 import yesman.epicfight.api.event.types.registry.RegisterMobSkillBookLootTableEvent;
 import yesman.epicfight.config.CommonConfig;
 import yesman.epicfight.data.loot.function.SetSkillFunction;

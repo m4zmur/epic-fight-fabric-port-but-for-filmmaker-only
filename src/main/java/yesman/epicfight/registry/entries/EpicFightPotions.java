@@ -2,7 +2,7 @@ package yesman.epicfight.registry.entries;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.alchemy.Potion;
-import yesman.epicfight.platform.fabric.shim.registries.DeferredRegister;
+import yesman.epicfight.platform.fabric.registry.DeferredRegister;
 import yesman.epicfight.main.EpicFightMod;
 
 public final class EpicFightPotions {

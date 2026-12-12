@@ -22,11 +22,11 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import yesman.epicfight.api.client.event.impl.VanillaGeneralClientEventHooks;
-import yesman.epicfight.platform.fabric.client.ClientEventBridge;
-import yesman.epicfight.platform.fabric.shim.clientevent.EntityRenderersEvent;
-import yesman.epicfight.platform.fabric.shim.clientevent.InputEvent;
-import yesman.epicfight.platform.fabric.shim.clientevent.LivingJumpEvent;
-import yesman.epicfight.platform.fabric.shim.clientevent.MovementInputUpdateEvent;
+import yesman.epicfight.api.client.event.EpicFightClientEventHooks;
+import yesman.epicfight.api.client.event.types.platform.EntityRenderersEvent;
+import yesman.epicfight.api.client.event.types.platform.InputEvent;
+import yesman.epicfight.api.client.event.types.platform.LivingJumpEvent;
+import yesman.epicfight.api.client.event.types.platform.MovementInputUpdateEvent;
 
 @Mixin(KeyboardInput.class)
 public abstract class MixinMoveInputEvent {
@@ -36,7 +36,7 @@ public abstract class MixinMoveInputEvent {
         LocalPlayer player = Minecraft.getInstance().player;
 
         if (player != null) {
-            ClientEventBridge.GAME_BUS.post(new MovementInputUpdateEvent(player, (KeyboardInput)(Object)this));
+            EpicFightClientEventHooks.Control.MOVEMENT_INPUT_UPDATE.post(new MovementInputUpdateEvent(player, (KeyboardInput)(Object)this));
         }
     }
 }

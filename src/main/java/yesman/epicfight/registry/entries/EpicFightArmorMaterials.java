@@ -11,8 +11,8 @@ import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
-import yesman.epicfight.platform.fabric.shim.registries.DeferredHolder;
-import yesman.epicfight.platform.fabric.shim.registries.DeferredRegister;
+import yesman.epicfight.platform.fabric.registry.DeferredHolder;
+import yesman.epicfight.platform.fabric.registry.DeferredRegister;
 import yesman.epicfight.main.EpicFightMod;
 
 public final class EpicFightArmorMaterials {

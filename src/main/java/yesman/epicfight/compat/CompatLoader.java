@@ -3,7 +3,6 @@ package yesman.epicfight.compat;
 import net.fabricmc.loader.api.FabricLoader;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import yesman.epicfight.platform.fabric.shim.bus.IEventBus;
 
 import java.util.List;
 
@@ -24,14 +23,13 @@ public final class CompatLoader {
 
     private CompatLoader() {}
 
-    public static void loadClient(IEventBus modBus, IEventBus gameBus) {
+    public static void loadClient() {
         for (Entry entry : CLIENT_MODULES) {
             if (!FabricLoader.getInstance().isModLoaded(entry.modId())) continue;
 
             try {
                 ICompatModule module = (ICompatModule) Class.forName(entry.className()).getDeclaredConstructor().newInstance();
-                module.onModEventBusClient(modBus);
-                module.onGameEventBusClient(gameBus);
+                module.onClientInit();
                 LOGGER.info("Compat dimuat: {}", entry.modId());
             } catch (ClassNotFoundException | NoClassDefFoundError e) {
                 LOGGER.warn("Mod {} terpasang, tapi modul compat-nya tidak ikut ter-build (lihat PORTING_STATUS.md)", entry.modId());

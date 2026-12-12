@@ -7,22 +7,18 @@ import yesman.epicfight.client.events.engine.RenderEngine;
 import yesman.epicfight.client.renderer.FakeBlockRenderer;
 import yesman.epicfight.client.renderer.shader.compute.loader.ComputeShaderProvider;
 import yesman.epicfight.compat.ICompatModule;
-import yesman.epicfight.platform.fabric.shim.bus.IEventBus;
 
 public class IRISCompat implements ICompatModule {
     private static final Logger LOGGER = LoggerFactory.getLogger("epicfight/compat/iris");
 
-    @Override public void onModEventBus(IEventBus eventBus) {}
-    @Override public void onGameEventBus(IEventBus eventBus) {}
-
     @Override
-    public void onModEventBusClient(IEventBus eventBus) {
-        // Setara FMLClientSetupEvent: jalankan setelah klien siap
+    public void onClientInit() {
+        // Shader packs and Sodium/Iris renderers are only available once the client is fully started.
         ClientLifecycleEvents.CLIENT_STARTED.register(client -> {
             ComputeShaderProvider.initIris();
 
-            // Renderer blok khusus Sodium+Iris ada di source set compat "iris" (butuh library Sodium dan Iris saat build).
-            // Dimuat lewat refleksi; bila tidak ikut ter-build, dipakai renderer vanilla.
+            // The Sodium-specific block renderer lives in the "iris" compat source set (needs Sodium and Iris at build time).
+            // It is loaded reflectively; when it is not built, the vanilla renderer is used.
             try {
                 FakeBlockRenderer renderer = (FakeBlockRenderer) Class.forName("yesman.epicfight.compat.sodium.client.SodiumFakeBlockRenderer").getDeclaredConstructor().newInstance();
                 RenderEngine.getInstance().reloadFakeBlockRenderer(renderer);
@@ -33,6 +29,4 @@ public class IRISCompat implements ICompatModule {
             }
         });
     }
-
-    @Override public void onGameEventBusClient(IEventBus eventBus) {}
 }

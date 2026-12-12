@@ -2,8 +2,8 @@ package yesman.epicfight.registry.callbacks;
 
 import net.minecraft.core.IdMapper;
 import net.minecraft.core.Registry;
-import yesman.epicfight.platform.fabric.shim.registries.callback.BakeCallback;
-import yesman.epicfight.platform.fabric.shim.registries.callback.ClearCallback;
+import yesman.epicfight.platform.fabric.registry.callback.BakeCallback;
+import yesman.epicfight.platform.fabric.registry.callback.ClearCallback;
 import yesman.epicfight.api.animation.SynchedAnimationVariableKey;
 import yesman.epicfight.api.utils.datastructure.ClearableIdMapper;
 

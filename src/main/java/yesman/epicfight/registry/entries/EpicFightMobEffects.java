@@ -6,8 +6,8 @@ import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
-import yesman.epicfight.platform.fabric.shim.registries.DeferredHolder;
-import yesman.epicfight.platform.fabric.shim.registries.DeferredRegister;
+import yesman.epicfight.platform.fabric.registry.DeferredHolder;
+import yesman.epicfight.platform.fabric.registry.DeferredRegister;
 import yesman.epicfight.main.EpicFightMod;
 import yesman.epicfight.world.effect.VisibleMobEffect;
 

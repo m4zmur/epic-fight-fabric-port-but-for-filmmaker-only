@@ -6,7 +6,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.resources.ResourceLocation;
-import yesman.epicfight.platform.fabric.shim.registries.DeferredHolder;
+import yesman.epicfight.platform.fabric.registry.DeferredHolder;
 
 /// Efek darah Crimson Moon. Efek ketahanan stun memakai Stun Immunity bawaan Epic Fight.
 public final class NightfallMobEffects {

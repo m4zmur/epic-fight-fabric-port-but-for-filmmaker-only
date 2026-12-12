@@ -26,7 +26,7 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-import yesman.epicfight.platform.fabric.shim.client.ClientHooksShim;
+import yesman.epicfight.client.util.ClientHooks;
 import org.apache.logging.log4j.Logger;
 import org.joml.Matrix4f;
 import yesman.epicfight.api.animation.Pose;
@@ -176,7 +176,7 @@ public class EntitySnapshot<T extends LivingEntityPatch<?>> {
 				
 				if (!bakedmodel.isCustomRenderer()) {
 					MathUtils.mulStack(poseStack, RenderEngine.getInstance().getItemRenderer(itemstack).getCorrectionMatrix(this.entitypatch, items.getFirst(), this.poseMatrices));
-					bakedmodel = ClientHooksShim.handleCameraTransforms(poseStack, bakedmodel, ItemDisplayContext.THIRD_PERSON_RIGHT_HAND, false, itemstack);
+					bakedmodel = ClientHooks.handleCameraTransforms(poseStack, bakedmodel, ItemDisplayContext.THIRD_PERSON_RIGHT_HAND, false, itemstack);
 					poseStack.translate(-0.5F, -0.5F, -0.5F);
 					
 					for (var model : java.util.List.of(bakedmodel)) {

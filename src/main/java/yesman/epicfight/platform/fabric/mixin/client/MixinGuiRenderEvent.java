@@ -18,17 +18,17 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import yesman.epicfight.platform.fabric.client.ClientEventBridge;
-import yesman.epicfight.platform.fabric.shim.clientevent.CustomizeGuiOverlayEvent;
-import yesman.epicfight.platform.fabric.shim.clientevent.RenderGuiEvent;
-import yesman.epicfight.platform.fabric.shim.clientevent.RenderHandEvent;
-import yesman.epicfight.platform.fabric.shim.clientevent.RenderLivingEvent;
+import yesman.epicfight.api.client.event.EpicFightClientEventHooks;
+import yesman.epicfight.api.client.event.types.platform.CustomizeGuiOverlayEvent;
+import yesman.epicfight.api.client.event.types.platform.RenderGuiEvent;
+import yesman.epicfight.api.client.event.types.platform.RenderHandEvent;
+import yesman.epicfight.api.client.event.types.platform.RenderLivingEvent;
 
 @Mixin(Gui.class)
 public abstract class MixinGuiRenderEvent {
     // RenderGuiEvent.Pre
     @Inject(method = "render", at = @At("HEAD"))
     private void epicfight$renderGuiPre(GuiGraphics guiGraphics, net.minecraft.client.DeltaTracker deltaTracker, CallbackInfo ci) {
-        ClientEventBridge.GAME_BUS.post(new RenderGuiEvent.Pre(guiGraphics));
+        EpicFightClientEventHooks.Render.RENDER_GUI_PRE.post(new RenderGuiEvent.Pre(guiGraphics));
     }
 }

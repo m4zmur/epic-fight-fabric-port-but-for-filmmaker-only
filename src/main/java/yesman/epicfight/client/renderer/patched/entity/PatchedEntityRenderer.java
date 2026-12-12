@@ -6,8 +6,8 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.world.entity.LivingEntity;
-import yesman.epicfight.platform.fabric.shim.clientevent.RenderNameTagEvent;
-import yesman.epicfight.platform.fabric.client.ClientEventBridge;
+import yesman.epicfight.api.client.event.types.platform.RenderNameTagEvent;
+import yesman.epicfight.api.client.event.EpicFightClientEventHooks;
 import yesman.epicfight.api.animation.Pose;
 import yesman.epicfight.api.asset.AssetAccessor;
 import yesman.epicfight.api.client.model.SkinnedMesh;
@@ -21,7 +21,7 @@ import yesman.epicfight.world.capabilities.entitypatch.LivingEntityPatch;
 public abstract class PatchedEntityRenderer<E extends LivingEntity, T extends LivingEntityPatch<E>, R extends EntityRenderer<E>, AM extends SkinnedMesh> {
 	public void render(E entity, T entitypatch, R renderer, MultiBufferSource buffer, PoseStack poseStack, int packedLight, float partialTick) {
 		RenderNameTagEvent renderNameplateEvent = new RenderNameTagEvent(entity, entity.getDisplayName(), renderer, poseStack, buffer, packedLight, partialTick);
-		ClientEventBridge.GAME_BUS.post(renderNameplateEvent);
+		EpicFightClientEventHooks.Render.RENDER_NAME_TAG.post(renderNameplateEvent);
 		
 		MixinEntityRenderer entityRendererAccessor = (MixinEntityRenderer)renderer;
 		

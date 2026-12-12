@@ -1,6 +1,6 @@
 package yesman.epicfight.nightfall;
 
-import yesman.epicfight.platform.fabric.shim.registries.DeferredHolder;
+import yesman.epicfight.platform.fabric.registry.DeferredHolder;
 import yesman.epicfight.skill.Skill;
 import yesman.epicfight.skill.weaponinnate.WeaponInnateSkill;
 

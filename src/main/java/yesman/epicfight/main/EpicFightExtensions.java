@@ -5,7 +5,7 @@ import java.util.Map;
 import java.util.Optional;
 
 import net.minecraft.world.item.CreativeModeTab;
-import yesman.epicfight.platform.fabric.shim.registries.DeferredHolder;
+import yesman.epicfight.platform.fabric.registry.DeferredHolder;
 
 /// Lets an addon mod say which creative tab its skill books go into.
 /// Addons call [#register(String, EpicFightExtensions)] from their mod initializer.

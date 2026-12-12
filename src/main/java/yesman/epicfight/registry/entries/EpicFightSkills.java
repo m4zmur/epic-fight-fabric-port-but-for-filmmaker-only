@@ -1,8 +1,8 @@
 package yesman.epicfight.registry.entries;
 
 import net.minecraft.tags.DamageTypeTags;
-import yesman.epicfight.platform.fabric.shim.registries.DeferredHolder;
-import yesman.epicfight.platform.fabric.shim.registries.DeferredRegister;
+import yesman.epicfight.platform.fabric.registry.DeferredHolder;
+import yesman.epicfight.platform.fabric.registry.DeferredRegister;
 import yesman.epicfight.api.animation.property.AnimationProperty.AttackPhaseProperty;
 import yesman.epicfight.api.utils.math.ValueModifier;
 import yesman.epicfight.gameasset.Animations;

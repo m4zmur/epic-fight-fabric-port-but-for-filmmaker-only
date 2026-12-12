@@ -37,10 +37,9 @@ import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
-import yesman.epicfight.platform.fabric.shim.bus.IEventBus;
-import yesman.epicfight.platform.fabric.shim.clientevent.*;
-import yesman.epicfight.platform.fabric.shim.clientevent.ItemTooltipEvent;
-import yesman.epicfight.platform.fabric.shim.clientevent.LevelTickEvent;
+import yesman.epicfight.api.client.event.types.platform.*;
+import yesman.epicfight.api.client.event.types.platform.ItemTooltipEvent;
+import yesman.epicfight.api.client.event.types.platform.LevelTickEvent;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
@@ -391,7 +390,7 @@ public class RenderEngine implements IEventBasedEngine {
     /******************
      * Forge EventHook listeners
      ******************/
-    private void epicfight$renderLivingPre(RenderLivingEvent.Pre<? extends LivingEntity, ? extends EntityModel<? extends LivingEntity>> event) {
+    private void epicfight$renderLivingPre(RenderLivingEvent.Pre<?, ?> event) {
         LivingEntity livingentity = event.getEntity();
 
         if (livingentity.level() == null) {
@@ -756,27 +755,27 @@ public class RenderEngine implements IEventBasedEngine {
      **********************/
 
     @Override
-    public void gameEventBus(IEventBus gameEventBus) {
-        gameEventBus.addListener(CustomizeGuiOverlayEvent.BossEventProgress.class, this::epicfight$bossEventProgress);
-        gameEventBus.addListener(RenderLivingEvent.Pre.class, this::epicfight$renderLivingPre);
-        gameEventBus.addListener(ItemTooltipEvent.class, this::epicfight$itemTooltip);
-        gameEventBus.addListener(ViewportEvent.ComputeCameraAngles.class, this::epicfight$computeCameraAngles);
-        gameEventBus.addListener(RenderGuiEvent.Pre.class, this::epicfight$renderGuiPre);
-        gameEventBus.addListener(RenderHandEvent.class, this::epicfight$renderHand);
-        gameEventBus.addListener(RenderLevelStageEvent.class, this::epicfight$renderAfterLevel);
-        gameEventBus.addListener(RenderFrameEvent.Pre.class, this::epicfight$renderTickPre);
-        gameEventBus.addListener(RenderFrameEvent.Post.class, this::epicfight$renderTickPost);
-        gameEventBus.addListener(ClientTickEvent.Pre.class, this::epicfight$clientTick$Pre);
-        gameEventBus.addListener(ClientTickEvent.Post.class, this::epicfight$clientTick$Post);
-        gameEventBus.addListener(LevelTickEvent.Post.class, this::epicfight$levelTickPost);
-        gameEventBus.addListener(RenderHighlightEvent.Block.class, this::epicfight$renderBlockHighlight);
+    public void registerGameEvents() {
+        EpicFightClientEventHooks.HUD.BOSS_EVENT_PROGRESS.registerEvent(this::epicfight$bossEventProgress);
+        EpicFightClientEventHooks.Render.RENDER_LIVING_PRE.registerEvent(this::epicfight$renderLivingPre);
+        EpicFightClientEventHooks.HUD.ITEM_TOOLTIP.registerEvent(this::epicfight$itemTooltip);
+        EpicFightClientEventHooks.Render.COMPUTE_CAMERA_ANGLES.registerEvent(this::epicfight$computeCameraAngles);
+        EpicFightClientEventHooks.Render.RENDER_GUI_PRE.registerEvent(this::epicfight$renderGuiPre);
+        EpicFightClientEventHooks.Render.RENDER_HAND.registerEvent(this::epicfight$renderHand);
+        EpicFightClientEventHooks.Render.RENDER_LEVEL_STAGE.registerEvent(this::epicfight$renderAfterLevel);
+        EpicFightClientEventHooks.Render.RENDER_FRAME_PRE.registerEvent(this::epicfight$renderTickPre);
+        EpicFightClientEventHooks.Render.RENDER_FRAME_POST.registerEvent(this::epicfight$renderTickPost);
+        EpicFightClientEventHooks.Control.CLIENT_TICK_PRE.registerEvent(this::epicfight$clientTick$Pre);
+        EpicFightClientEventHooks.Control.CLIENT_TICK_POST.registerEvent(this::epicfight$clientTick$Post);
+        EpicFightClientEventHooks.Control.LEVEL_TICK_POST.registerEvent(this::epicfight$levelTickPost);
+        EpicFightClientEventHooks.Render.RENDER_BLOCK_HIGHLIGHT.registerEvent(this::epicfight$renderBlockHighlight);
 
         EpicFightClientEventHooks.Render.RENDER_ENDER_DRAGON.registerEvent(this::epicfight$renderEnderDragon);
     }
 
     @Override
-    public void modEventBus(IEventBus modEventBus) {
-        modEventBus.addListener(EntityRenderersEvent.AddLayers.class, this::epicfight$addLayers);
+    public void registerModEvents() {
+        EpicFightClientEventHooks.Registry.ENTITY_RENDERERS_ADD_LAYERS.registerEvent(this::epicfight$addLayers);
     }
 
     /**

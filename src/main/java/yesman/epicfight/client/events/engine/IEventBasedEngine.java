@@ -1,16 +1,16 @@
 package yesman.epicfight.client.events.engine;
 
-import yesman.epicfight.platform.fabric.shim.bus.IEventBus;
-
 public interface IEventBasedEngine {
-	public void gameEventBus(IEventBus gameEventBus);
-	
-	public void modEventBus(IEventBus modEventBus);
-	
-	public static void init(IEventBus gameEventBus, IEventBus modEventBus) {
-		RenderEngine.getInstance().gameEventBus(gameEventBus);
-		RenderEngine.getInstance().modEventBus(modEventBus);
-		ControlEngine.getInstance().gameEventBus(gameEventBus);
-		ControlEngine.getInstance().modEventBus(modEventBus);
+	/// Registers the gameplay-side listeners (render/tick/input callbacks).
+	public void registerGameEvents();
+
+	/// Registers the registry/loader-side listeners (shaders, renderers, resources).
+	public void registerModEvents();
+
+	public static void init() {
+		RenderEngine.getInstance().registerGameEvents();
+		RenderEngine.getInstance().registerModEvents();
+		ControlEngine.getInstance().registerGameEvents();
+		ControlEngine.getInstance().registerModEvents();
 	}
 }

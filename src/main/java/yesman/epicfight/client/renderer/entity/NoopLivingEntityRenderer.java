@@ -8,8 +8,8 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider.Context;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
-import yesman.epicfight.platform.fabric.shim.clientevent.RenderLivingEvent;
-import yesman.epicfight.platform.fabric.client.ClientEventBridge;
+import yesman.epicfight.api.client.event.types.platform.RenderLivingEvent;
+import yesman.epicfight.api.client.event.EpicFightClientEventHooks;
 
 public class NoopLivingEntityRenderer<T extends LivingEntity> extends LivingEntityRenderer<T, EntityModel<T>> {
 	public NoopLivingEntityRenderer(Context context, float shadowRadius) {
@@ -18,7 +18,7 @@ public class NoopLivingEntityRenderer<T extends LivingEntity> extends LivingEnti
 	
 	@Override
 	public void render(LivingEntity livingEntity, float yRot, float partialTicks, PoseStack poseStack, MultiBufferSource multiBufferSource, int packedLight) {
-		ClientEventBridge.GAME_BUS.post(new RenderLivingEvent.Pre<T, EntityModel<T>>(livingEntity, this, partialTicks, poseStack, multiBufferSource, packedLight));
+		EpicFightClientEventHooks.Render.RENDER_LIVING_PRE.post(new RenderLivingEvent.Pre<T, EntityModel<T>>(livingEntity, this, partialTicks, poseStack, multiBufferSource, packedLight));
 	}
 
 	@Override

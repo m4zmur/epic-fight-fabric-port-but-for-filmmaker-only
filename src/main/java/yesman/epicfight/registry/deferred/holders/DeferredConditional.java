@@ -1,7 +1,7 @@
 package yesman.epicfight.registry.deferred.holders;
 
 import net.minecraft.resources.ResourceKey;
-import yesman.epicfight.platform.fabric.shim.registries.DeferredHolder;
+import yesman.epicfight.platform.fabric.registry.DeferredHolder;
 import org.jetbrains.annotations.ApiStatus;
 import yesman.epicfight.api.ex_cap.provider.ProviderConditional;
 

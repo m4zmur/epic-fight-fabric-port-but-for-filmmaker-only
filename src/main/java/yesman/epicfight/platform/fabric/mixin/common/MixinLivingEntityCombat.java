@@ -1,6 +1,6 @@
 package yesman.epicfight.platform.fabric.mixin.common;
 
-import yesman.epicfight.platform.fabric.shim.clientevent.LivingJumpEvent;
+import yesman.epicfight.api.client.event.types.platform.LivingJumpEvent;
 
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;

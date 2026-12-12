@@ -9,7 +9,7 @@ import yesman.epicfight.client.particle.BladeRushParticle;
 import yesman.epicfight.client.particle.BloodParticle;
 import yesman.epicfight.client.particle.CatharsisParticle;
 import yesman.epicfight.client.ClientEngine;
-import yesman.epicfight.platform.fabric.shim.clientevent.ClientTickEvent;
+import yesman.epicfight.api.client.event.types.platform.ClientTickEvent;
 import yesman.epicfight.client.gui.widgets.ColorDeterminator;
 import yesman.epicfight.world.capabilities.provider.CommonEntityPatchProvider;
 import yesman.epicfight.client.renderer.shader.compute.loader.ComputeShaderProvider;
@@ -38,19 +38,19 @@ import yesman.epicfight.client.particle.HitCutParticle;
 import yesman.epicfight.client.events.engine.IEventBasedEngine;
 import yesman.epicfight.api.client.input.action.InputAction;
 import yesman.epicfight.api.client.model.ItemSkinsReloadListener;
-import yesman.epicfight.platform.fabric.shim.clientevent.ItemTooltipEvent;
+import yesman.epicfight.api.client.event.types.platform.ItemTooltipEvent;
 import yesman.epicfight.client.gui.screen.config.ItemsPreferenceScreen;
 import yesman.epicfight.api.client.animation.property.JointMaskReloadListener;
 import yesman.epicfight.client.particle.LaserParticle;
-import yesman.epicfight.platform.fabric.shim.clientevent.LevelTickEvent;
+import yesman.epicfight.api.client.event.types.platform.LevelTickEvent;
 import yesman.epicfight.api.client.model.Meshes;
 import yesman.epicfight.api.client.input.action.MinecraftInputAction;
 import yesman.epicfight.client.particle.ProjectileTrailParticle;
-import yesman.epicfight.platform.fabric.shim.clientevent.RegisterShadersEvent;
+import yesman.epicfight.api.client.event.types.platform.RegisterShadersEvent;
 import yesman.epicfight.client.events.engine.RenderEngine;
-import yesman.epicfight.platform.fabric.shim.clientevent.RenderHighlightEvent;
+import yesman.epicfight.api.client.event.types.platform.RenderHighlightEvent;
 import yesman.epicfight.client.renderer.patched.item.RenderItemBase;
-import yesman.epicfight.platform.fabric.shim.clientevent.RenderLevelStageEvent;
+import yesman.epicfight.api.client.event.types.platform.RenderLevelStageEvent;
 import yesman.epicfight.client.gui.screen.SkillBookScreen;
 import yesman.epicfight.client.particle.TsunamiSplashParticle;
 import yesman.epicfight.api.client.event.impl.VanillaGUIEventHooks;
@@ -90,6 +90,7 @@ import yesman.epicfight.EpicFightClient;
 import yesman.epicfight.config.ClientConfig;
 import yesman.epicfight.platform.fabric.FabricReloadListener;
 import yesman.epicfight.client.network.EpicFightClientBoundPayloadHandler;
+import yesman.epicfight.api.client.event.EpicFightClientEventHooks;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 
 
@@ -122,10 +123,10 @@ public class EpicFightFabricClient implements ClientModInitializer {
         yesman.epicfight.network.EpicFightNetworkManager.setClientSender(ClientPlayNetworking::send);
 
         // Engines listen on the typed buses
-        yesman.epicfight.client.events.engine.IEventBasedEngine.init(ClientEventBridge.GAME_BUS, ClientEventBridge.MOD_BUS);
+        yesman.epicfight.client.events.engine.IEventBasedEngine.init();
         // Core shader modded WAJIB lewat CoreShaderRegistrationCallback (Fabric API), bukan new ShaderInstance("epicfight:...")
         net.fabricmc.fabric.api.client.rendering.v1.CoreShaderRegistrationCallback.EVENT.register(EpicFightShaders::registerCoreShaders);
-        ClientEventBridge.MOD_BUS.addListener(RegisterShadersEvent.class, yesman.epicfight.client.renderer.shader.compute.loader.ComputeShaderProvider::epicfight$registerComputeShaders);
+        EpicFightClientEventHooks.Registry.SHADERS.registerEvent(yesman.epicfight.client.renderer.shader.compute.loader.ComputeShaderProvider::epicfight$registerComputeShaders);
 
         registerParticles();
         registerRenderers();
@@ -205,21 +206,21 @@ public class EpicFightFabricClient implements ClientModInitializer {
         ClientLifecycleEvents.CLIENT_STARTED.register(client -> yesman.epicfight.client.renderer.patched.item.RenderItemBase.initItemRenderers(Minecraft.getInstance()));
 
         // Modul compat (mod pihak ketiga yang terpasang)
-        yesman.epicfight.compat.CompatLoader.loadClient(ClientEventBridge.MOD_BUS, ClientEventBridge.GAME_BUS);
+        yesman.epicfight.compat.CompatLoader.loadClient();
     }
 
     private static void registerClientEvents() {
         // ClientTickEvent.Pre / Post, LevelTickEvent.Post
-        ClientTickEvents.START_CLIENT_TICK.register(client -> ClientEventBridge.GAME_BUS.post(new ClientTickEvent.Pre()));
-        ClientTickEvents.END_CLIENT_TICK.register(client -> ClientEventBridge.GAME_BUS.post(new ClientTickEvent.Post()));
-        ClientTickEvents.END_WORLD_TICK.register(level -> ClientEventBridge.GAME_BUS.post(new LevelTickEvent.Post(level)));
+        ClientTickEvents.START_CLIENT_TICK.register(client -> EpicFightClientEventHooks.Control.CLIENT_TICK_PRE.post(new ClientTickEvent.Pre()));
+        ClientTickEvents.END_CLIENT_TICK.register(client -> EpicFightClientEventHooks.Control.CLIENT_TICK_POST.post(new ClientTickEvent.Post()));
+        ClientTickEvents.END_WORLD_TICK.register(level -> EpicFightClientEventHooks.Control.LEVEL_TICK_POST.post(new LevelTickEvent.Post(level)));
 
         // ItemTooltipEvent
-        ItemTooltipCallback.EVENT.register((stack, context, type, lines) -> ClientEventBridge.GAME_BUS.post(new ItemTooltipEvent(stack, Minecraft.getInstance().player, lines)));
+        ItemTooltipCallback.EVENT.register((stack, context, type, lines) -> EpicFightClientEventHooks.HUD.ITEM_TOOLTIP.post(new ItemTooltipEvent(stack, Minecraft.getInstance().player, lines)));
 
         // RenderLevelStageEvent (AFTER_TRIPWIRE_BLOCKS ~ after translucent terrain) and RenderHighlightEvent.Block
-        WorldRenderEvents.AFTER_TRANSLUCENT.register(context -> ClientEventBridge.GAME_BUS.post(new RenderLevelStageEvent(RenderLevelStageEvent.Stage.AFTER_TRIPWIRE_BLOCKS, context.matrixStack(), context.camera())));
-        WorldRenderEvents.BLOCK_OUTLINE.register((context, outlineContext) -> !ClientEventBridge.GAME_BUS.post(new RenderHighlightEvent.Block()).isCanceled());
+        WorldRenderEvents.AFTER_TRANSLUCENT.register(context -> EpicFightClientEventHooks.Render.RENDER_LEVEL_STAGE.post(new RenderLevelStageEvent(RenderLevelStageEvent.Stage.AFTER_TRIPWIRE_BLOCKS, context.matrixStack(), context.camera())));
+        WorldRenderEvents.BLOCK_OUTLINE.register((context, outlineContext) -> !EpicFightClientEventHooks.Render.RENDER_BLOCK_HIGHLIGHT.post(new RenderHighlightEvent.Block()).isCanceled());
 
         // RegisterGuiLayersEvent
         HudRenderCallback.EVENT.register((guiGraphics, deltaTracker) -> {

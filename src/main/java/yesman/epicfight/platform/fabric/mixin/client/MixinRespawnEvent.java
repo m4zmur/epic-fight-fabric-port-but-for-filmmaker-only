@@ -22,11 +22,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import yesman.epicfight.api.client.event.impl.VanillaGeneralClientEventHooks;
-import yesman.epicfight.platform.fabric.client.ClientEventBridge;
-import yesman.epicfight.platform.fabric.shim.clientevent.EntityRenderersEvent;
-import yesman.epicfight.platform.fabric.shim.clientevent.InputEvent;
-import yesman.epicfight.platform.fabric.shim.clientevent.LivingJumpEvent;
-import yesman.epicfight.platform.fabric.shim.clientevent.MovementInputUpdateEvent;
 
 @Mixin(ClientPacketListener.class)
 public abstract class MixinRespawnEvent {

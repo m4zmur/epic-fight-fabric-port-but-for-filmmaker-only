@@ -8,6 +8,7 @@ import yesman.epicfight.api.client.event.types.hud.TickTargetIndicatorEvent;
 import yesman.epicfight.api.client.event.types.registry.RegisterAttributeIconEvent;
 import yesman.epicfight.api.client.event.types.registry.RegisterPatchedRenderersEvent;
 import yesman.epicfight.api.client.event.types.registry.RegisterWeaponCategoryIconEvent;
+import yesman.epicfight.api.client.event.types.platform.*;
 import yesman.epicfight.api.client.event.types.render.AnimatedArmorTextureEvent;
 import yesman.epicfight.api.client.event.types.render.PrepareModelEvent;
 import yesman.epicfight.api.client.event.types.render.RenderEnderDragonEvent;
@@ -42,6 +43,13 @@ public final class EpicFightClientEventHooks {
 
     public static final class Control {
         public static final EventHook<MappedMovementInputUpdateEvent> MAPPED_MOVEMENT_INPUT_UPDATE = EventHook.createSidedEventHook(LogicalSide.CLIENT);
+        public static final EventHook<ClientTickEvent.Pre> CLIENT_TICK_PRE = EventHook.createSidedEventHook(LogicalSide.CLIENT);
+        public static final EventHook<ClientTickEvent.Post> CLIENT_TICK_POST = EventHook.createSidedEventHook(LogicalSide.CLIENT);
+        public static final EventHook<LevelTickEvent.Post> LEVEL_TICK_POST = EventHook.createSidedEventHook(LogicalSide.CLIENT);
+        public static final EventHook<InputEvent.MouseScrollingEvent> MOUSE_SCROLL = CancelableEventHook.createSidedCancelableEventHook(LogicalSide.CLIENT);
+        public static final EventHook<InteractionKeyMappingTriggeredEvent> INTERACTION_KEY_MAPPING = CancelableEventHook.createSidedCancelableEventHook(LogicalSide.CLIENT);
+        public static final EventHook<MovementInputUpdateEvent> MOVEMENT_INPUT_UPDATE = EventHook.createSidedEventHook(LogicalSide.CLIENT);
+        public static final EventHook<LivingJumpEvent> LIVING_JUMP = EventHook.createSidedEventHook(LogicalSide.CLIENT);
 
         private Control() {}
     }
@@ -56,6 +64,8 @@ public final class EpicFightClientEventHooks {
 
     public static final class HUD {
         public static final EventHook<TickTargetIndicatorEvent> TARGET_INDICATOR_TICK = EventHook.createSidedEventHook(LogicalSide.CLIENT);
+        public static final EventHook<ItemTooltipEvent> ITEM_TOOLTIP = EventHook.createSidedEventHook(LogicalSide.CLIENT);
+        public static final EventHook<CustomizeGuiOverlayEvent.BossEventProgress> BOSS_EVENT_PROGRESS = CancelableEventHook.createSidedCancelableEventHook(LogicalSide.CLIENT);
 
         private HUD() {}
     }
@@ -66,6 +76,8 @@ public final class EpicFightClientEventHooks {
         public static final EventHook<RegisterPatchedRenderersEvent.AddEntity> ADD_PATCHED_ENTITY = EventHook.createSidedEventHook(LogicalSide.CLIENT);
         public static final EventHook<RegisterPatchedRenderersEvent.Item> PATCHED_ITEM = EventHook.createSidedEventHook(LogicalSide.CLIENT);
         public static final EventHook<RegisterWeaponCategoryIconEvent> WEAPON_CATEGORY_ICON = EventHook.createSidedEventHook(LogicalSide.CLIENT);
+        public static final EventHook<RegisterShadersEvent> SHADERS = EventHook.createSidedEventHook(LogicalSide.CLIENT);
+        public static final EventHook<EntityRenderersEvent.AddLayers> ENTITY_RENDERERS_ADD_LAYERS = EventHook.createSidedEventHook(LogicalSide.CLIENT);
 
         private Registry() {}
     }
@@ -75,6 +87,15 @@ public final class EpicFightClientEventHooks {
         public static final EventHook<PrepareModelEvent> PREPARE_MODEL_TO_RENDER = EventHook.createSidedEventHook(LogicalSide.CLIENT);
         public static final EventHook<RenderEnderDragonEvent> RENDER_ENDER_DRAGON = EventHook.createSidedEventHook(LogicalSide.CLIENT);
         public static final EventHook<ValidatePlayerModelEvent> VALIDATE_PLAYER_MODEL_TO_RENDER = EventHook.createSidedEventHook(LogicalSide.CLIENT);
+        public static final EventHook<RenderFrameEvent.Pre> RENDER_FRAME_PRE = EventHook.createSidedEventHook(LogicalSide.CLIENT);
+        public static final EventHook<RenderFrameEvent.Post> RENDER_FRAME_POST = EventHook.createSidedEventHook(LogicalSide.CLIENT);
+        public static final EventHook<RenderGuiEvent.Pre> RENDER_GUI_PRE = EventHook.createSidedEventHook(LogicalSide.CLIENT);
+        public static final EventHook<RenderHandEvent> RENDER_HAND = CancelableEventHook.createSidedCancelableEventHook(LogicalSide.CLIENT);
+        public static final EventHook<RenderLevelStageEvent> RENDER_LEVEL_STAGE = EventHook.createSidedEventHook(LogicalSide.CLIENT);
+        public static final EventHook<RenderLivingEvent.Pre<?, ?>> RENDER_LIVING_PRE = CancelableEventHook.createSidedCancelableEventHook(LogicalSide.CLIENT);
+        public static final EventHook<RenderNameTagEvent> RENDER_NAME_TAG = EventHook.createSidedEventHook(LogicalSide.CLIENT);
+        public static final EventHook<RenderHighlightEvent.Block> RENDER_BLOCK_HIGHLIGHT = CancelableEventHook.createSidedCancelableEventHook(LogicalSide.CLIENT);
+        public static final EventHook<ViewportEvent.ComputeCameraAngles> COMPUTE_CAMERA_ANGLES = EventHook.createSidedEventHook(LogicalSide.CLIENT);
 
         private Render() {}
     }

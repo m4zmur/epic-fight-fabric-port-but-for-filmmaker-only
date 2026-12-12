@@ -22,11 +22,11 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import yesman.epicfight.api.client.event.impl.VanillaGeneralClientEventHooks;
-import yesman.epicfight.platform.fabric.client.ClientEventBridge;
-import yesman.epicfight.platform.fabric.shim.clientevent.EntityRenderersEvent;
-import yesman.epicfight.platform.fabric.shim.clientevent.InputEvent;
-import yesman.epicfight.platform.fabric.shim.clientevent.LivingJumpEvent;
-import yesman.epicfight.platform.fabric.shim.clientevent.MovementInputUpdateEvent;
+import yesman.epicfight.api.client.event.EpicFightClientEventHooks;
+import yesman.epicfight.api.client.event.types.platform.EntityRenderersEvent;
+import yesman.epicfight.api.client.event.types.platform.InputEvent;
+import yesman.epicfight.api.client.event.types.platform.LivingJumpEvent;
+import yesman.epicfight.api.client.event.types.platform.MovementInputUpdateEvent;
 
 @Mixin(EntityRenderDispatcher.class)
 public abstract class MixinRendererReloadEvent {
@@ -40,6 +40,6 @@ public abstract class MixinRendererReloadEvent {
     @Inject(method = "onResourceManagerReload", at = @At("TAIL"))
     private void epicfight$addLayers(ResourceManager resourceManager, CallbackInfo ci) {
         EntityRendererProvider.Context context = new EntityRendererProvider.Context((EntityRenderDispatcher)(Object)this, this.itemRenderer, this.blockRenderDispatcher, this.itemInHandRenderer, resourceManager, this.entityModels, this.font);
-        ClientEventBridge.MOD_BUS.post(new EntityRenderersEvent.AddLayers(context));
+        EpicFightClientEventHooks.Registry.ENTITY_RENDERERS_ADD_LAYERS.post(new EntityRenderersEvent.AddLayers(context));
     }
 }

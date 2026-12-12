@@ -1,6 +1,6 @@
 package yesman.epicfight.client.renderer.shader.compute.loader;
 
-import yesman.epicfight.platform.fabric.shim.clientevent.RegisterShadersEvent;
+import yesman.epicfight.api.client.event.types.platform.RegisterShadersEvent;
 import org.lwjgl.opengl.GL33C;
 import org.lwjgl.opengl.GL43;
 import yesman.epicfight.EpicFight;

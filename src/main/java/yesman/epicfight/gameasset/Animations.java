@@ -28,8 +28,6 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.*;
 import net.minecraft.world.phys.shapes.CollisionContext;
-import yesman.epicfight.platform.fabric.shim.bus.SubscribeEvent;
-import yesman.epicfight.platform.fabric.shim.bus.EventBusSubscriber;
 import yesman.epicfight.platform.fabric.util.FabricMods;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
@@ -85,7 +83,6 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 
-@EventBusSubscriber(modid = EpicFightMod.MODID)
 public class Animations {
     public static DirectStaticAnimation EMPTY_ANIMATION = new DirectStaticAnimation() {
         @Override
@@ -445,7 +442,6 @@ public class Animations {
     public static AnimationAccessor<OffAnimation> OFF_ANIMATION_MIDDLE;
     public static AnimationAccessor<OffAnimation> OFF_ANIMATION_LOWEST;
 
-    @SubscribeEvent
     public static void registerAnimations(AnimationRegistryEvent event) {
         event.newBuilder(EpicFightMod.MODID, Animations::build);
     }

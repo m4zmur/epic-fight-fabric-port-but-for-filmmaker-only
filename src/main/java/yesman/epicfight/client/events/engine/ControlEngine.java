@@ -24,13 +24,12 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
-import yesman.epicfight.platform.fabric.shim.bus.IEventBus;
-import yesman.epicfight.platform.fabric.shim.client.ClientHooksShim;
-import yesman.epicfight.platform.fabric.shim.clientevent.ClientTickEvent;
-import yesman.epicfight.platform.fabric.shim.clientevent.InputEvent;
-import yesman.epicfight.platform.fabric.shim.clientevent.MovementInputUpdateEvent;
+import yesman.epicfight.api.client.event.types.platform.InteractionKeyMappingTriggeredEvent;
+import yesman.epicfight.api.client.event.types.platform.ClientTickEvent;
+import yesman.epicfight.api.client.event.types.platform.InputEvent;
+import yesman.epicfight.api.client.event.types.platform.MovementInputUpdateEvent;
 import net.minecraft.world.entity.boss.EnderDragonPart;
-import yesman.epicfight.platform.fabric.shim.clientevent.LivingJumpEvent;
+import yesman.epicfight.api.client.event.types.platform.LivingJumpEvent;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -666,7 +665,7 @@ public class ControlEngine implements IEventBasedEngine {
 
 		if (consumes && eventCheck) {
 			int mouseButton = InputConstants.Type.MOUSE == KeyBindingHelper.getBoundKeyOf(key).getType() ? KeyBindingHelper.getBoundKeyOf(key).getValue() : -1;
-			ClientHooksShim.InteractionKeyMappingTriggered inputEvent = ClientHooksShim.onClickInput(mouseButton, key, InteractionHand.MAIN_HAND);
+			InteractionKeyMappingTriggeredEvent inputEvent = InteractionKeyMappingTriggeredEvent.fire(mouseButton, key, InteractionHand.MAIN_HAND);
 
 	        if (inputEvent.isCanceled()) {
 	        	return false;
@@ -891,7 +890,7 @@ public class ControlEngine implements IEventBasedEngine {
     /// this method remains temporarily for backward compatibility. Future updates should refactor these dependencies
     /// to remove reliance on [KeyMapping], allowing this method to be fully removed.
     ///
-    /// Sometimes, it makes sense to use this method, for example, if you're using an event such as [ClientHooksShim.InteractionKeyMappingTriggered],
+    /// Sometimes, it makes sense to use this method, for example, if you're using an event such as [InteractionKeyMappingTriggeredEvent],
     /// which provides only a [KeyMapping].
     private static @Nullable InputAction mapKeyMappingToAction(@NotNull KeyMapping keyMapping) {
         return InputAction.fromKeyMapping(keyMapping);
@@ -1011,7 +1010,7 @@ public class ControlEngine implements IEventBasedEngine {
 		this.packetsToSend.clear();
 	}
 
-	private void epicfight$interactionKeyMappingTriggered(ClientHooksShim.InteractionKeyMappingTriggered event) {
+	private void epicfight$interactionKeyMappingTriggered(InteractionKeyMappingTriggeredEvent event) {
         if (this.minecraft.player == null || this.minecraft.hitResult == null) return;
 
         final InputAction triggeredAction = mapKeyMappingToAction(event.getKeyMapping());
@@ -1131,15 +1130,15 @@ public class ControlEngine implements IEventBasedEngine {
 	 * Event listeners end
 	 **********************/
 	@Override
-	public void gameEventBus(IEventBus gameEventBus) {
-		gameEventBus.addListener(InputEvent.MouseScrollingEvent.class, this::epicfight$mouseScrollEvent);
-		gameEventBus.addListener(MovementInputUpdateEvent.class, this::epicfight$moveInputEvent);
-		gameEventBus.addListener(ClientTickEvent.Post.class, this::epicfight$clientTickEndEvent);
-		gameEventBus.addListener(ClientHooksShim.InteractionKeyMappingTriggered.class, this::epicfight$interactionKeyMappingTriggered);
-		gameEventBus.addListener(LivingJumpEvent.class, this::epicfight$livingJumpEvent);
+	public void registerGameEvents() {
+		EpicFightClientEventHooks.Control.MOUSE_SCROLL.registerEvent(this::epicfight$mouseScrollEvent);
+		EpicFightClientEventHooks.Control.MOVEMENT_INPUT_UPDATE.registerEvent(this::epicfight$moveInputEvent);
+		EpicFightClientEventHooks.Control.CLIENT_TICK_POST.registerEvent(this::epicfight$clientTickEndEvent);
+		EpicFightClientEventHooks.Control.INTERACTION_KEY_MAPPING.registerEvent(this::epicfight$interactionKeyMappingTriggered);
+		EpicFightClientEventHooks.Control.LIVING_JUMP.registerEvent(this::epicfight$livingJumpEvent);
 	}
 
 	@Override
-	public void modEventBus(IEventBus modEventBus) {
+	public void registerModEvents() {
 	}
 }

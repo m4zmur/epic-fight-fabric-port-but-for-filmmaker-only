@@ -9,8 +9,8 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import yesman.epicfight.platform.fabric.client.ClientEventBridge;
-import yesman.epicfight.platform.fabric.shim.clientevent.RenderLivingEvent;
+import yesman.epicfight.api.client.event.EpicFightClientEventHooks;
+import yesman.epicfight.api.client.event.types.platform.RenderLivingEvent;
 
 /// RenderLivingEvent.Pre
 @Mixin(LivingEntityRenderer.class)
@@ -20,7 +20,7 @@ public abstract class MixinLivingRenderEvent<T extends LivingEntity, M extends E
         @SuppressWarnings("unchecked")
         RenderLivingEvent.Pre<T, M> event = new RenderLivingEvent.Pre<>(entity, (LivingEntityRenderer<T, M>)(Object)this, partialTicks, poseStack, buffer, packedLight);
 
-        if (ClientEventBridge.GAME_BUS.post(event).isCanceled()) {
+        if (EpicFightClientEventHooks.Render.RENDER_LIVING_PRE.post(event).isCanceled()) {
             ci.cancel();
         }
     }

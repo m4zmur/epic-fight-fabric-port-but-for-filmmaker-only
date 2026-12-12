@@ -1,7 +1,7 @@
 package yesman.epicfight.nightfall;
 
 import net.minecraft.network.codec.ByteBufCodecs;
-import yesman.epicfight.platform.fabric.shim.registries.DeferredHolder;
+import yesman.epicfight.platform.fabric.registry.DeferredHolder;
 import yesman.epicfight.skill.SkillDataKey;
 
 public final class NightfallSkillDataKeys {
