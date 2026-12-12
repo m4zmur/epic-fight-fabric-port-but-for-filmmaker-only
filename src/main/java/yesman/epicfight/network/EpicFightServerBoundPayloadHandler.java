@@ -4,7 +4,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import yesman.epicfight.platform.fabric.shim.network.IPayloadContext;
 import yesman.epicfight.api.animation.AnimationManager;
 import yesman.epicfight.network.client.CPAnimatorControl;
 import yesman.epicfight.network.client.CPChangePlayerMode;
@@ -33,17 +32,17 @@ import yesman.epicfight.world.capabilities.entitypatch.player.ServerPlayerPatch;
 import yesman.epicfight.world.gamerule.EpicFightGameRules;
 
 public interface EpicFightServerBoundPayloadHandler {
-	static <T> void handleAnimationVariablePacket(final BiDirectionalAnimationVariable data, final IPayloadContext context) {
-		EpicFightCapabilities.getUnparameterizedEntityPatch(context.player(), ServerPlayerPatch.class).ifPresent(playerpatch -> {
+	static <T> void handleAnimationVariablePacket(final BiDirectionalAnimationVariable data, final ServerPlayer player) {
+		EpicFightCapabilities.getUnparameterizedEntityPatch(player, ServerPlayerPatch.class).ifPresent(playerpatch -> {
 			data.commonProcess(playerpatch);
 			EpicFightNetworkManager.sendToAllPlayerTrackingThisEntity(data, playerpatch.getOriginal());
 		});
 	}
 	
-	static void handleAnimatorControl(final CPAnimatorControl data, final IPayloadContext context) {
-		EpicFightCapabilities.getUnparameterizedEntityPatch(context.player(), ServerPlayerPatch.class).ifPresent(playerpatch -> {
+	static void handleAnimatorControl(final CPAnimatorControl data, final ServerPlayer player) {
+		EpicFightCapabilities.getUnparameterizedEntityPatch(player, ServerPlayerPatch.class).ifPresent(playerpatch -> {
 			if (!data.isClientOnly()) {
-				data.animationVariables().forEach(animationVariable -> handleAnimationVariablePacket(animationVariable, context));
+				data.animationVariables().forEach(animationVariable -> handleAnimationVariablePacket(animationVariable, player));
 				data.commonProcess(playerpatch);
 			}
 			
@@ -59,15 +58,15 @@ public interface EpicFightServerBoundPayloadHandler {
 		});
 	}
 	
-	static void handleChangePlayerMode(final CPChangePlayerMode data, final IPayloadContext context) {
-		EpicFightCapabilities.getUnparameterizedEntityPatch(context.player(), ServerPlayerPatch.class).ifPresent(playerpatch -> {
+	static void handleChangePlayerMode(final CPChangePlayerMode data, final ServerPlayer player) {
+		EpicFightCapabilities.getUnparameterizedEntityPatch(player, ServerPlayerPatch.class).ifPresent(playerpatch -> {
 			playerpatch.toMode(data.mode(), false);
 			EpicFightNetworkManager.sendToAllPlayerTrackingThisEntity(SPModifyPlayerData.setPlayerMode(playerpatch.getOriginal().getId(), playerpatch.getPlayerMode()), playerpatch.getOriginal());
 		});
 	}
 	
-	static void handleChangeSkill(final CPChangeSkill data, final IPayloadContext context) {
-		EpicFightCapabilities.getUnparameterizedEntityPatch(context.player(), ServerPlayerPatch.class).ifPresent(playerpatch -> {
+	static void handleChangeSkill(final CPChangeSkill data, final ServerPlayer player) {
+		EpicFightCapabilities.getUnparameterizedEntityPatch(player, ServerPlayerPatch.class).ifPresent(playerpatch -> {
 			Skill skill = Skill.skillOrNull(data.skill());
 			SkillContainer skillContainer = playerpatch.getSkill(data.skillSlot());
 			boolean skillEquipped = (!skillContainer.onReplaceCooldown() || data.skillBookSlotIndex() >= 0) && skillContainer.setSkill(skill);
@@ -90,12 +89,12 @@ public interface EpicFightServerBoundPayloadHandler {
 		});
 	}
 	
-	static void handlePairingAnimationRegistry(final CPPairingAnimationRegistry data, final IPayloadContext context) {
-		AnimationManager.getInstance().validateClientAnimationRegistry(data, ((ServerPlayer)context.player()).connection);
+	static void handlePairingAnimationRegistry(final CPPairingAnimationRegistry data, final ServerPlayer player) {
+		AnimationManager.getInstance().validateClientAnimationRegistry(data, player.connection);
 	}
 	
-	static void handleExecuteSkill(final CPSkillRequest data, final IPayloadContext context) {
-		EpicFightCapabilities.getUnparameterizedEntityPatch(context.player(), ServerPlayerPatch.class).ifPresent(playerpatch -> {
+	static void handleExecuteSkill(final CPSkillRequest data, final ServerPlayer player) {
+		EpicFightCapabilities.getUnparameterizedEntityPatch(player, ServerPlayerPatch.class).ifPresent(playerpatch -> {
 			SkillContainer skillContainer = playerpatch.getSkill(data.skillSlot());
 			
 			switch (data.workType()) {
@@ -106,8 +105,8 @@ public interface EpicFightServerBoundPayloadHandler {
 		});
 	}
 	
-	static void handleModifyPlayerModelYRot(final CPModifyEntityModelYRot data, final IPayloadContext context) {
-		EpicFightCapabilities.getUnparameterizedEntityPatch(context.player(), ServerPlayerPatch.class).ifPresent(playerpatch -> {
+	static void handleModifyPlayerModelYRot(final CPModifyEntityModelYRot data, final ServerPlayer player) {
+		EpicFightCapabilities.getUnparameterizedEntityPatch(player, ServerPlayerPatch.class).ifPresent(playerpatch -> {
 			if (data.disable()) {
 				playerpatch.disableModelYRot(false);
 				EpicFightNetworkManager.sendToAllPlayerTrackingThisEntity(SPModifyPlayerData.disablePlayerYRot(playerpatch.getOriginal().getId()), playerpatch.getOriginal());
@@ -118,9 +117,7 @@ public interface EpicFightServerBoundPayloadHandler {
 		});
 	}
 	
-	static void handleSkillData(final CPHandleSkillData data, final IPayloadContext context) {
-		Player player = context.player();
-		
+	static void handleSkillData(final CPHandleSkillData data, final ServerPlayer player) {
 		EpicFightCapabilities.getUnparameterizedEntityPatch(player, PlayerPatch.class).ifPresent(playerpatch -> {
 			SkillDataManager dataManager = playerpatch.getSkill(data.skillSlot()).getDataManager();
 			Object value = data.skillDataKey().value().decode(data.buffer());
@@ -128,8 +125,8 @@ public interface EpicFightServerBoundPayloadHandler {
 		});
 	}
 	
-	static void handleSetPlayerTarget(final CPSetPlayerTarget data, final IPayloadContext context) {
-		EpicFightCapabilities.getUnparameterizedEntityPatch(context.player(), ServerPlayerPatch.class).ifPresent(entitypatch -> {
+	static void handleSetPlayerTarget(final CPSetPlayerTarget data, final ServerPlayer player) {
+		EpicFightCapabilities.getUnparameterizedEntityPatch(player, ServerPlayerPatch.class).ifPresent(entitypatch -> {
 			Entity entity = entitypatch.getOriginal().level().getEntity(data.targetEntityId());
 			
 			if (entity instanceof LivingEntity livingEntity) {
@@ -140,8 +137,8 @@ public interface EpicFightServerBoundPayloadHandler {
 		});
 	}
 	
-	static void handleSetStamina(final CPSetStamina data, final IPayloadContext context) {
-		EpicFightCapabilities.getUnparameterizedEntityPatch(context.player(), ServerPlayerPatch.class).ifPresent(playerpatch -> {
+	static void handleSetStamina(final CPSetStamina data, final ServerPlayer player) {
+		EpicFightCapabilities.getUnparameterizedEntityPatch(player, ServerPlayerPatch.class).ifPresent(playerpatch -> {
 			playerpatch.setStamina(data.consumption());
 			
 			if (data.resetActionTick()) {
@@ -150,24 +147,24 @@ public interface EpicFightServerBoundPayloadHandler {
 		});
 	}
 	
-	static void handleUpdatePlayerInput(final CPUpdatePlayerInput data, final IPayloadContext context) {
-		EpicFightCapabilities.getUnparameterizedEntityPatch(context.player(), ServerPlayerPatch.class).ifPresent(playerpatch -> {
+	static void handleUpdatePlayerInput(final CPUpdatePlayerInput data, final ServerPlayer player) {
+		EpicFightCapabilities.getUnparameterizedEntityPatch(player, ServerPlayerPatch.class).ifPresent(playerpatch -> {
 			playerpatch.dx = data.strafe();
 			playerpatch.dz = data.forward();
 			EpicFightNetworkManager.sendToAllPlayerTrackingThisEntity(new SPUpdatePlayerInput(data.entityId(), data.forward(), data.strafe()), playerpatch.getOriginal());
 		});
 	}
 	
-	static void handleSyncAnimationPosition(final BiDirectionalSyncAnimationPositionPacket data, final IPayloadContext context) {
-		Entity entity = context.player().level().getEntity(data.entityId());
+	static void handleSyncAnimationPosition(final BiDirectionalSyncAnimationPositionPacket data, final ServerPlayer player) {
+		Entity entity = player.level().getEntity(data.entityId());
 		
-		if (entity instanceof Player player) {
-			EpicFightNetworkManager.sendToAllPlayerTrackingThisEntity(new BiDirectionalSyncAnimationPositionPacket(entity.getId(), data.elapsedTime(), data.position(), data.lerpSteps()), player);
+		if (entity instanceof Player trackedPlayer) {
+			EpicFightNetworkManager.sendToAllPlayerTrackingThisEntity(new BiDirectionalSyncAnimationPositionPacket(entity.getId(), data.elapsedTime(), data.position(), data.lerpSteps()), trackedPlayer);
 		}
 	}
 
-    static void handleSyncEmoteSlot(final BiDirectionalSyncEmoteSlots data, final IPayloadContext context) {
-        EpicFightCapabilities.getPlayerPatchAsOptional(context.player().level().getEntity(data.playerId())).ifPresent(playerpatch -> {
+    static void handleSyncEmoteSlot(final BiDirectionalSyncEmoteSlots data, final ServerPlayer player) {
+        EpicFightCapabilities.getPlayerPatchAsOptional(player.level().getEntity(data.playerId())).ifPresent(playerpatch -> {
             playerpatch.getEmoteSlots().deserialize(data.compoundTag(), playerpatch.getOriginal().registryAccess());
         });
     }

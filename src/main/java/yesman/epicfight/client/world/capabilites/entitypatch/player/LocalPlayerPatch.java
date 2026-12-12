@@ -41,6 +41,7 @@ import yesman.epicfight.api.utils.math.MathUtils;
 import yesman.epicfight.client.events.engine.ControlEngine;
 import yesman.epicfight.client.events.engine.RenderEngine;
 import yesman.epicfight.client.gui.screen.SkillBookScreen;
+import yesman.epicfight.compat.flashback.FlashbackCompat;
 import yesman.epicfight.config.ClientConfig;
 import yesman.epicfight.gameasset.Animations;
 import yesman.epicfight.main.EpicFightSharedConstants;
@@ -320,6 +321,12 @@ public class LocalPlayerPatch extends AbstractClientPlayerPatch<LocalPlayer> {
 	 */
 	@Override
 	public void reserveAnimation(AssetAccessor<? extends StaticAnimation> animation) {
+		if (FlashbackCompat.isRecording()) {
+			// Let the server echo this animation back so Flashback records it (clientbound-only recorder).
+			this.handleAnimationPayloadSend(new CPAnimatorControl(AbstractAnimatorControl.Action.RESERVE, animation, 0.0F, false, false, true));
+			return;
+		}
+
 		this.animator.reserveAnimation(animation);
 		this.handleAnimationPayloadSend(new CPAnimatorControl(AbstractAnimatorControl.Action.RESERVE, animation, 0.0F, false, false, false));
 	}
@@ -329,6 +336,11 @@ public class LocalPlayerPatch extends AbstractClientPlayerPatch<LocalPlayer> {
 	 */
 	@Override
 	public void playAnimationInstantly(AssetAccessor<? extends StaticAnimation> animation) {
+		if (FlashbackCompat.isRecording()) {
+			this.handleAnimationPayloadSend(new CPAnimatorControl(AbstractAnimatorControl.Action.PLAY_INSTANTLY, animation, 0.0F, false, false, true));
+			return;
+		}
+
 		this.animator.playAnimationInstantly(animation);
 		this.handleAnimationPayloadSend(new CPAnimatorControl(AbstractAnimatorControl.Action.PLAY_INSTANTLY, animation, 0.0F, false, false, false));
 	}
@@ -339,6 +351,11 @@ public class LocalPlayerPatch extends AbstractClientPlayerPatch<LocalPlayer> {
 	 */
 	@Override
 	public void playShootingAnimation() {
+		if (FlashbackCompat.isRecording()) {
+			this.handleAnimationPayloadSend(new CPAnimatorControl(AbstractAnimatorControl.Action.SHOT, Animations.EMPTY_ANIMATION, 0.0F, false, true, true));
+			return;
+		}
+
 		this.animator.playShootingAnimation();
 		this.handleAnimationPayloadSend(new CPAnimatorControl(AbstractAnimatorControl.Action.SHOT, Animations.EMPTY_ANIMATION, 0.0F, false, true, false));
 	}
@@ -348,6 +365,11 @@ public class LocalPlayerPatch extends AbstractClientPlayerPatch<LocalPlayer> {
 	 */
 	@Override
 	public void stopPlaying(AssetAccessor<? extends StaticAnimation> animation) {
+		if (FlashbackCompat.isRecording()) {
+			this.handleAnimationPayloadSend(new CPAnimatorControl(AbstractAnimatorControl.Action.STOP, animation, -1.0F, false, false, true));
+			return;
+		}
+
 		this.animator.stopPlaying(animation);
 		this.handleAnimationPayloadSend(new CPAnimatorControl(AbstractAnimatorControl.Action.STOP, animation, -1.0F, false, false, false));
 	}
@@ -367,6 +389,14 @@ public class LocalPlayerPatch extends AbstractClientPlayerPatch<LocalPlayer> {
 	 */
 	@Override
 	public void playAnimationInClientSide(AssetAccessor<? extends StaticAnimation> animation, float transitionTimeModifier) {
+		if (FlashbackCompat.isRecording()) {
+			// Flashback only records clientbound packets. Ask the server to echo this client-side
+			// animation back to us so the replay can play it; skipping the local prediction keeps it
+			// from playing twice while recording.
+			this.handleAnimationPayloadSend(new CPAnimatorControl(AbstractAnimatorControl.Action.PLAY, animation, transitionTimeModifier, false, true, true));
+			return;
+		}
+
 		this.animator.playAnimation(animation, transitionTimeModifier);
 		this.handleAnimationPayloadSend(new CPAnimatorControl(AbstractAnimatorControl.Action.PLAY, animation, transitionTimeModifier, false, true, false));
 	}
@@ -379,7 +409,7 @@ public class LocalPlayerPatch extends AbstractClientPlayerPatch<LocalPlayer> {
 	@Override
 	public void pauseAnimator(AbstractAnimatorControl.Action action, boolean pause) {
 		super.pauseAnimator(action, pause);
-		this.handleAnimationPayloadSend(new CPAnimatorControl(action, Animations.EMPTY_ANIMATION, 0.0F, pause, false, false));
+		this.handleAnimationPayloadSend(new CPAnimatorControl(action, Animations.EMPTY_ANIMATION, 0.0F, pause, false, FlashbackCompat.isRecording()));
 	}
 	
 	private void handleAnimationPayloadSend(CPAnimatorControl payload) {

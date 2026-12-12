@@ -89,7 +89,8 @@ import yesman.epicfight.EpicFight;
 import yesman.epicfight.EpicFightClient;
 import yesman.epicfight.config.ClientConfig;
 import yesman.epicfight.platform.fabric.FabricReloadListener;
-import yesman.epicfight.platform.fabric.shim.network.PayloadRegistrar;
+import yesman.epicfight.client.network.EpicFightClientBoundPayloadHandler;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 
 
 /// Client entry point of Epic Fight on Fabric.
@@ -117,7 +118,8 @@ public class EpicFightFabricClient implements ClientModInitializer {
         yesman.epicfight.client.gui.widgets.common.WidgetTheme.ENUM_MANAGER.loadEnum();
         yesman.epicfight.api.client.input.action.InputAction.ENUM_MANAGER.loadEnum();
 
-        PayloadRegistrar.registerClientReceivers();
+        EpicFightClientBoundPayloadHandler.registerReceivers();
+        yesman.epicfight.network.EpicFightNetworkManager.setClientSender(ClientPlayNetworking::send);
 
         // Engines listen on the typed buses
         yesman.epicfight.client.events.engine.IEventBasedEngine.init(ClientEventBridge.GAME_BUS, ClientEventBridge.MOD_BUS);
