@@ -17,6 +17,7 @@ dist/*.jar
 # Epic Fight / Nightfall textures, models, sounds, animations, shaders and
 # native libraries are ARR. They stay on disk so a personal build still works.
 src/main/resources/assets/
+src/main/resources/resourcepacks/
 
 # ---- Eclipse ----
 .settings/
