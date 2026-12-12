@@ -35,6 +35,12 @@ backup-20.14.17/
 # ---- Built artifacts (share via GitHub Releases, not the repo) ----
 dist/*.jar
 
+# ---- All Rights Reserved assets (local only, never published) ----
+# Epic Fight / Nightfall textures, models, sounds, animations, shaders and
+# native libraries are ARR. They stay on disk so a personal build still works.
+fabric/src/main/resources/assets/
+fabric-1.21.1/src/main/resources/assets/
+
 # ---- IDE / OS ----
 .idea/
 *.iml

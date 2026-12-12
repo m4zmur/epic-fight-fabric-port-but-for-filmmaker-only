@@ -10,6 +10,10 @@ Rights Reserved assets). Each folder is a complete, buildable Gradle project.
 
 Progress, build logs and test reports: [issue #1](https://github.com/m4zmur/epic-fight-port-fabric/issues/1).
 
+> The release pages stay online as a progress log, but **the jar is not attached** — the
+> bundled assets are All Rights Reserved. If you want to try a build, DM **@mura#5666**
+> (`murawashere`) on Discord.
+
 ---
 
 ## Minecraft 1.21.1 — Epic Fight 21.17.3
@@ -104,8 +108,11 @@ See `PORTING-NOTES.md` for the full list.
   see `fabric/LICENSE` and `fabric-1.21.1/LICENSE`.
 - **All assets** (textures, models, sounds, animations, native libs) are
   **All Rights Reserved** by the Epic Fight Team — see the `LICENSE-ASSETS` files in
-  each project. They are included only for personal use. Do not redistribute these
-  jars or their assets.
+  each project. They are included only for personal use.
+- **The ARR assets are not part of this repository and are not attached to the
+  releases.** Only the GPLv3 Java source and the porting notes are published here;
+  `assets/` folders exist only in a local build tree. Release pages are kept as a
+  progress record. To try a build, DM **@mura#5666** (`murawashere`) on Discord.
 
 Epic Fight is created by Yesman and contributors: <https://github.com/Epic-Fight/epicfight>
 
@@ -124,6 +131,10 @@ aset All Rights Reserved). Tiap folder adalah proyek Gradle lengkap yang bisa di
 | [`fabric-1.21.1/`](fabric-1.21.1/) | 1.21.1 | Epic Fight 21.17.3 | [v21.17.3-mc1.21.1](https://github.com/m4zmur/epic-fight-port-fabric/releases/tag/v21.17.3-mc1.21.1) |
 
 Progres, log build, dan laporan uji: [issue #1](https://github.com/m4zmur/epic-fight-port-fabric/issues/1).
+
+> Halaman release tetap ada sebagai catatan progres, tapi **jar-nya tidak dilampirkan** —
+> aset di dalamnya All Rights Reserved. Kalau mau coba build-nya, DM **@mura#5666**
+> (`murawashere`) di Discord.
 
 ## Minecraft 1.21.1 — Epic Fight 21.17.3
 
@@ -213,7 +224,10 @@ Lihat `PORTING-NOTES.md` untuk daftar lengkap.
   lihat `fabric/LICENSE` dan `fabric-1.21.1/LICENSE`.
 - **Semua aset** (tekstur, model, suara, animasi, native lib) berstatus
   **All Rights Reserved** milik Epic Fight Team — lihat file `LICENSE-ASSETS` di tiap
-  proyek. Disertakan hanya untuk pemakaian pribadi. Jangan mendistribusikan ulang jar
-  atau asetnya.
+  proyek. Disertakan hanya untuk pemakaian pribadi.
+- **Aset ARR tidak ada di repo ini dan tidak dilampirkan di release.** Yang dipublikasikan
+  hanya source Java GPLv3 dan catatan porting; folder `assets/` cuma ada di build lokal.
+  Halaman release tetap dipertahankan sebagai catatan progres. Kalau mau coba build-nya,
+  DM **@mura#5666** (`murawashere`) di Discord.
 
 Epic Fight dibuat oleh Yesman dan kontributor: <https://github.com/Epic-Fight/epicfight>
