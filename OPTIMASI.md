@@ -13,7 +13,7 @@ Perilaku/fitur tidak diubah. **Belum dikompilasi penuh** (tidak ada toolchain Mi
 | `client/events/engine/RenderEngine.java` | UI entity per mob tiap frame tanpa `Optional` + lambda capturing. |
 | `world/capabilities/entitypatch/HumanoidMobPatch.java` | Pathfinding mount/jockey dihitung ulang tiap 5 tick (atau saat path habis), bukan tiap tick. |
 
-Saran pengaturan: dengan 93 mod + Epic Fight, alokasi RAM 512 MB terlalu kecil (lihat PORTING_STATUS.md); naikkan ke 768-1024 MB bila bisa.
+Saran pengaturan: dengan 93 mod + Epic Fight, alokasi RAM 512 MB terlalu kecil; naikkan ke 768-1024 MB bila bisa.
 
 ## Update: cape & elytra
 | File | Perubahan |

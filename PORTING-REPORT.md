@@ -52,7 +52,7 @@ first locally verified build.
 - Deferred registry registration order follows the vanilla registry iteration order.
 - Forge Config API Port listeners are attached before `register()`.
 - Nightfall holder classes are bootstrapped before registries are frozen.
-- Everything from `PORTING_STATUS.md` (rounds 1–17).
+- Everything from the earlier porting-status rounds (1–17).
 
 ## Nightfall content
 

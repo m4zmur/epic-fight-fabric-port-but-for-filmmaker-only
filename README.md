@@ -68,7 +68,7 @@ Optional compat modules: `gradlew.bat build -Pcompat=iris,playeranimator,firstpe
   classes (`LocalPlayer`), which Fabric rejects in a server environment. Singleplayer
   and LAN worlds (integrated server) are unaffected.
 - Geckolib, AzureLib, Controlify, JEI, Shoulder Surfing, KubeJS and Curios compat are
-  not ported; see the upstream `PORTING_STATUS.md`.
+  not ported.
 
 ## Layout
 
@@ -79,7 +79,6 @@ Optional compat modules: `gradlew.bat build -Pcompat=iris,playeranimator,firstpe
 | `libs/` | Local dependency jars |
 | `PORTING-REPORT.md` | 1.21.1 porting report |
 | `NIGHTFALL_PORT.md` | Nightfall weapons port notes |
-| `README-UPSTREAM.md` | Upstream Epic Fight README |
 
 ## Legal
 
@@ -165,7 +164,7 @@ Modul kompat opsional: `gradlew.bat build -Pcompat=iris,playeranimator,firstpers
   (`LocalPlayer`), yang ditolak Fabric di environment server. Dunia singleplayer dan LAN
   (integrated server) tidak terpengaruh.
 - Kompat Geckolib, AzureLib, Controlify, JEI, Shoulder Surfing, KubeJS, dan Curios belum
-  diporting; lihat `PORTING_STATUS.md` upstream.
+  diporting.
 
 ## Struktur
 
@@ -176,7 +175,6 @@ Modul kompat opsional: `gradlew.bat build -Pcompat=iris,playeranimator,firstpers
 | `libs/` | Jar dependency lokal |
 | `PORTING-REPORT.md` | Laporan porting 1.21.1 |
 | `NIGHTFALL_PORT.md` | Catatan port senjata Nightfall |
-| `README-UPSTREAM.md` | README asli Epic Fight |
 
 ## Legal
 
