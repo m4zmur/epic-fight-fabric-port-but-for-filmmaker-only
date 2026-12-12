@@ -26,6 +26,14 @@ loom {
     mixin {
         defaultRefmapName = 'epicfight.mixins.refmap.json'
     }
+
+    // Dedicated-server runs get their own directory so a server and a client can run at the same time
+    // (log files and options.txt would otherwise fight over run/).
+    runs {
+        server {
+            runDir 'run-server'
+        }
+    }
 }
 
 dependencies {
@@ -51,6 +59,8 @@ mcSafeResources {
 
 sourceSets.main.java.srcDir(tasks.named('generateLangKeys').map { it.outputs.files.singleFile })
 sourceSets.main.java.srcDir(tasks.named('generateSoundKeys').map { it.outputs.files.singleFile })
+// Datagen output: weapon recipes, advancements and item tags that are not part of src/main/resources
+sourceSets.main.resources.srcDir("src/generated/resources")
 
 tasks.named('compileJava') {
     dependsOn 'generateLangKeys', 'generateSoundKeys'

@@ -78,22 +78,6 @@ public class SkillReloadListener extends SimpleJsonResourceReloadListener {
 			
 			EpicFightRegistries.SKILL.get(ResourceLocation.parse(tag.getString("id"))).loadDatapackParameters(tag);
 		}
-		
-		LocalPlayerPatch localplayerpatch = EpicFightCapabilities.getCachedLocalPlayerPatch();
-		
-		if (localplayerpatch != null) {
-			PlayerSkills skillCapability = localplayerpatch.getPlayerSkills();
-			
-			for (SkillContainer skill : skillCapability.skillContainers) {
-				if (skill.getSkill() != null) {
-					// Reload skill
-					skill.setSkill(getSkill(skill.getSkill().toString()), true);
-				}
-			}
-			
-			skillCapability.skillContainers[SkillCategories.BASIC_ATTACK.universalOrdinal()].setSkill(EpicFightSkills.COMBO_ATTACKS.get());
-			skillCapability.skillContainers[SkillCategories.KNOCKDOWN_WAKEUP.universalOrdinal()].setSkill(EpicFightSkills.KNOCKDOWN_WAKEUP.get());
-		}
 	}
 	
 	private static Pair<ResourceLocation, CompoundTag> parseParameters(Map.Entry<ResourceLocation, JsonElement> entry) {

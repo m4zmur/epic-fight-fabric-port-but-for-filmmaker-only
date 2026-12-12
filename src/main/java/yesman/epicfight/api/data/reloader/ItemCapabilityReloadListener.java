@@ -226,13 +226,16 @@ public class ItemCapabilityReloadListener extends SimpleJsonResourceReloadListen
                 if (tag.contains("hit_particle"))
                 {
                     ResourceLocation hitParticleLocation = ResourceLocation.parse(tag.getString("hit_particle"));
-                    Holder<ParticleType<?>> hitParticle = BuiltInRegistries.PARTICLE_TYPE.getHolder(hitParticleLocation).get();
-                    if (hitParticle.value() instanceof HitParticleType trueParticle)
-                    {
-                        weaponBuilder.hitParticle(hitParticle);
+                    // A datapack may omit the namespace; Epic Fight's own particle types live in the epicfight namespace.
+                    Optional<Holder.Reference<ParticleType<?>>> hitParticle = BuiltInRegistries.PARTICLE_TYPE.getHolder(hitParticleLocation);
+
+                    if (hitParticle.isEmpty() && hitParticleLocation.getNamespace().equals("minecraft")) {
+                        hitParticle = BuiltInRegistries.PARTICLE_TYPE.getHolder(ResourceLocation.fromNamespaceAndPath("epicfight", hitParticleLocation.getPath()));
                     }
-                    else
-                    {
+
+                    if (hitParticle.isPresent() && hitParticle.get().value() instanceof HitParticleType) {
+                        weaponBuilder.hitParticle(hitParticle.get());
+                    } else {
                         EpicFight.LOGGER.warn("Hit Particle Type not found: {}", hitParticleLocation);
                     }
                 }

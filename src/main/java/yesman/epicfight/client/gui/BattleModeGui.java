@@ -1,5 +1,7 @@
 package yesman.epicfight.client.gui;
 
+import yesman.epicfight.client.world.capabilites.EpicFightCapabilitiesClient;
+
 import yesman.epicfight.platform.fabric.util.FabricHolders;
 import com.mojang.blaze3d.platform.GlStateManager.DestFactor;
 import com.mojang.blaze3d.platform.GlStateManager.SourceFactor;
@@ -66,7 +68,7 @@ public class BattleModeGui {
 			return;
 		}
 		
-		LocalPlayerPatch playerpatch = EpicFightCapabilities.getCachedLocalPlayerPatch();
+		LocalPlayerPatch playerpatch = EpicFightCapabilitiesClient.getCachedLocalPlayerPatch();
 		
 		if (playerpatch == null || !playerpatch.getOriginal().isAlive() || playerpatch.getOriginal().isSpectator()) {
 			return;
@@ -98,7 +100,7 @@ public class BattleModeGui {
 			return;
 		}
 		
-		LocalPlayerPatch playerpatch = EpicFightCapabilities.getCachedLocalPlayerPatch();;
+		LocalPlayerPatch playerpatch = EpicFightCapabilitiesClient.getCachedLocalPlayerPatch();;
 		
 		if (playerpatch == null || !playerpatch.getOriginal().isAlive() || playerpatch.getOriginal().isSpectator()) {
 			return;
@@ -128,7 +130,7 @@ public class BattleModeGui {
 			return;
 		}
 		
-		LocalPlayerPatch playerpatch = EpicFightCapabilities.getCachedLocalPlayerPatch();;
+		LocalPlayerPatch playerpatch = EpicFightCapabilitiesClient.getCachedLocalPlayerPatch();;
 		
 		if (playerpatch == null || !playerpatch.getOriginal().isAlive() || playerpatch.getOriginal().isSpectator()) {
 			return;
@@ -189,7 +191,7 @@ public class BattleModeGui {
 			return;
 		}
 		
-		LocalPlayerPatch playerpatch = EpicFightCapabilities.getCachedLocalPlayerPatch();;
+		LocalPlayerPatch playerpatch = EpicFightCapabilitiesClient.getCachedLocalPlayerPatch();;
 		
 		if (playerpatch == null || !playerpatch.getOriginal().isAlive() || playerpatch.getOriginal().isSpectator()) {
 			return;

@@ -1,5 +1,7 @@
 package yesman.epicfight.api.client.event.impl;
 
+import yesman.epicfight.client.world.capabilites.EpicFightCapabilitiesClient;
+
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.client.multiplayer.MultiPlayerGameMode;
 import net.minecraft.client.player.LocalPlayer;
@@ -32,7 +34,7 @@ public final class VanillaGeneralClientEventHooks {
             return false;
         }
 
-        LocalPlayerPatch playerpatch = EpicFightCapabilities.getLocalPlayerPatch((LocalPlayer)player);
+        LocalPlayerPatch playerpatch = EpicFightCapabilitiesClient.getLocalPlayerPatch((LocalPlayer)player);
 
         if (playerpatch != null) {
             if (!playerpatch.getEntityState().canUseItem()) {

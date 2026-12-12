@@ -1,15 +1,11 @@
 package yesman.epicfight.world.capabilities;
 
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import yesman.epicfight.api.utils.side.ClientOnly;
-import yesman.epicfight.client.world.capabilites.entitypatch.player.LocalPlayerPatch;
 import yesman.epicfight.main.EpicFightMod;
 import yesman.epicfight.registry.entries.EpicFightAttachmentTypes;
 import yesman.epicfight.world.capabilities.entitypatch.EntityPatch;
@@ -85,50 +81,6 @@ public class EpicFightCapabilities {
         return null;
     }
 
-    /// A compact version of [#getEntityPatch(Entity, Class)] to extract [LocalPlayerPatch] from [LocalPlayer]
-    /// Conducts null checking
-    public static @Nullable LocalPlayerPatch getLocalPlayerPatch(@Nullable LocalPlayer localPlayer) {
-        if (localPlayer != null) {
-            AttachmentEntityPatchProvider attachmentEntitypatchProvider = EpicFightAttachmentTypes.getPatchProvider(localPlayer);
-            EntityPatch<?> entitypatch = attachmentEntitypatchProvider.getCapability();
-
-            if (entitypatch != null && LocalPlayerPatch.class.isAssignableFrom(entitypatch.getClass())) {
-                return (LocalPlayerPatch)entitypatch;
-            }
-        }
-
-        return null;
-    }
-
-    /// Returns [LocalPlayerPatch] from cached player in [Minecraft]
-    /// Warning: developers must check physical & logical side before calling this method
-    @ClientOnly
-    public static @Nullable LocalPlayerPatch getCachedLocalPlayerPatch() {
-        if (Minecraft.getInstance().player == null) {
-            return null;
-        }
-
-        AttachmentEntityPatchProvider attachmentEntitypatchProvider = EpicFightAttachmentTypes.getPatchProvider(Minecraft.getInstance().player);
-        EntityPatch<?> entitypatch = attachmentEntitypatchProvider.getCapability();
-
-        if (entitypatch instanceof LocalPlayerPatch localplayerpatch) {
-            return localplayerpatch;
-        }
-
-        return null;
-    }
-
-    /// Returns [LocalPlayerPatch] as an optional object from cached player in [Minecraft]
-    /// Warning: developers must check physical & logical side before calling this method
-    @ClientOnly
-    public static Optional<LocalPlayerPatch> getCachedLocalPlayerPatchAsOptional() {
-        if (Minecraft.getInstance().player == null) {
-            return Optional.empty();
-        }
-
-        return Optional.ofNullable(getLocalPlayerPatch(Minecraft.getInstance().player));
-    }
-
 	/// Returns entity patch with unparameterized original entity
 	/// This is useful to reduce the amount of code when type-casting for [EntityPatch#getOriginal] is unnecessary.
     ///
@@ -177,23 +129,6 @@ public class EpicFightCapabilities {
 
             if (entitypatch instanceof PlayerPatch<?> playerpatch) {
                 return Optional.of(playerpatch);
-            }
-        }
-
-        return Optional.empty();
-    }
-
-    /// Returns [LocalPlayerPatch] from a local player
-    /// Warning: developers must check physical & logical side before calling this method
-    ///
-    /// @param entity A player to extract the entity patch
-    public static Optional<LocalPlayerPatch> getLocalPlayerPatchAsOptional(@Nullable Entity entity) {
-        if (entity != null) {
-            AttachmentEntityPatchProvider attachmentEntitypatchProvider = EpicFightAttachmentTypes.getPatchProvider(entity);
-            EntityPatch<?> entitypatch = attachmentEntitypatchProvider.getCapability();
-
-            if (entitypatch instanceof LocalPlayerPatch localplayerpatch) {
-                return Optional.of(localplayerpatch);
             }
         }
 

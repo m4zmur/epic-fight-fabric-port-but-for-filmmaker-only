@@ -1,5 +1,7 @@
 package yesman.epicfight.client.events.engine;
 
+import yesman.epicfight.client.world.capabilites.EpicFightCapabilitiesClient;
+
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import com.google.common.collect.BiMap;
 import com.google.common.collect.HashBiMap;
@@ -576,7 +578,7 @@ public class RenderEngine implements IEventBasedEngine {
 
     private void epicfight$renderGuiPre(RenderGuiEvent.Pre event) {
         Window window = Minecraft.getInstance().getWindow();
-        LocalPlayerPatch playerpatch = EpicFightCapabilities.getCachedLocalPlayerPatch();;
+        LocalPlayerPatch playerpatch = EpicFightCapabilitiesClient.getCachedLocalPlayerPatch();;
 
         if (playerpatch != null) {
             playerpatch.getPlayerSkills().listSkillContainers().filter(skillContainer -> skillContainer.getSkill() != null).forEach(skillContainer -> {
@@ -615,7 +617,7 @@ public class RenderEngine implements IEventBasedEngine {
 
     @SuppressWarnings("unchecked")
     private void epicfight$renderHand(RenderHandEvent event) {
-        LocalPlayerPatch playerpatch = EpicFightCapabilities.getCachedLocalPlayerPatch();;
+        LocalPlayerPatch playerpatch = EpicFightCapabilitiesClient.getCachedLocalPlayerPatch();;
 
         if (playerpatch != null) {
             if (playerpatch.isEpicFightMode() && ClientConfig.enableAnimatedFirstPersonModel) {

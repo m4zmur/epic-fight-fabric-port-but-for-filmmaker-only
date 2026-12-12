@@ -1,5 +1,7 @@
 package yesman.epicfight.network;
 
+import yesman.epicfight.client.world.capabilites.EpicFightCapabilitiesClient;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.Holder;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -154,7 +156,10 @@ public interface EpicFightClientBoundPayloadHandler {
 		try {
 			switch (data.packetType()) {
                 case MOB -> MobPatchReloadListener.processServerPacket(data);
-                case SKILL_PARAMS -> SkillReloadListener.processServerPacket(data);
+                case SKILL_PARAMS -> {
+                    SkillReloadListener.processServerPacket(data);
+                    yesman.epicfight.client.data.ClientSkillSync.refreshLearnedSkills();
+                }
                 case WEAPON -> ItemCapabilityReloadListener.processServerPacket(data);
                 case ITEM_PRESET ->  ItemPresetReloadListener.processServerPacket(data);
                 case PROVIDER_CONDITIONAL -> ConditionalReloadListener.processServerPacket(data);
@@ -340,6 +345,6 @@ public interface EpicFightClientBoundPayloadHandler {
 	}
 
     static void handleSyncEmoteSlot(final BiDirectionalSyncEmoteSlots data, final IPayloadContext context) {
-        EpicFightCapabilities.getLocalPlayerPatchAsOptional(context.player().level().getEntity(data.playerId())).ifPresent(playerpatch -> playerpatch.getEmoteSlots().deserialize(data.compoundTag(), playerpatch.getOriginal().registryAccess()));
+        EpicFightCapabilitiesClient.getLocalPlayerPatchAsOptional(context.player().level().getEntity(data.playerId())).ifPresent(playerpatch -> playerpatch.getEmoteSlots().deserialize(data.compoundTag(), playerpatch.getOriginal().registryAccess()));
     }
 }

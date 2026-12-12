@@ -5,6 +5,7 @@ build/
 out/
 bin/
 run/
+run-server/
 run-data/
 *.log
 

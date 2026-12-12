@@ -1,5 +1,7 @@
 package yesman.epicfight.client;
 
+import yesman.epicfight.client.world.capabilites.EpicFightCapabilitiesClient;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.particle.ParticleRenderType;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
@@ -68,7 +70,7 @@ public class ClientEngine {
     @Deprecated(forRemoval = true, since = "1.21.1")
     @Nullable
     public LocalPlayerPatch getPlayerPatch() {
-        return EpicFightCapabilities.getCachedLocalPlayerPatch();
+        return EpicFightCapabilitiesClient.getCachedLocalPlayerPatch();
     }
 
     public void initAuthHelper(AuthenticationHelper authHelper) {

@@ -1,5 +1,7 @@
 package yesman.epicfight.client.events.engine;
 
+import yesman.epicfight.client.world.capabilites.EpicFightCapabilitiesClient;
+
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.ChatFormatting;
@@ -764,7 +766,7 @@ public class ControlEngine implements IEventBasedEngine {
     @SuppressWarnings("JavadocReference")
     @ApiStatus.Internal
     public static boolean shouldDisableVanillaAttack() {
-        final LocalPlayerPatch playerpatch = EpicFightCapabilities.getCachedLocalPlayerPatch();
+        final LocalPlayerPatch playerpatch = EpicFightCapabilitiesClient.getCachedLocalPlayerPatch();
         if (playerpatch == null) {
             return false;
         }
@@ -794,7 +796,7 @@ public class ControlEngine implements IEventBasedEngine {
     @SuppressWarnings("JavadocReference")
     @ApiStatus.Internal
     public static boolean shouldDisableSwapHandItems() {
-        final LocalPlayerPatch playerpatch = EpicFightCapabilities.getCachedLocalPlayerPatch();
+        final LocalPlayerPatch playerpatch = EpicFightCapabilitiesClient.getCachedLocalPlayerPatch();
         if (playerpatch == null) {
             return false;
         }
@@ -944,7 +946,7 @@ public class ControlEngine implements IEventBasedEngine {
     @ApiStatus.Internal
     public static boolean isHotbarCyclingDisabled() {
         final Minecraft minecraft = Minecraft.getInstance();
-        final LocalPlayerPatch localPlayerPatch = EpicFightCapabilities.getCachedLocalPlayerPatch();
+        final LocalPlayerPatch localPlayerPatch = EpicFightCapabilitiesClient.getCachedLocalPlayerPatch();
         return minecraft.player != null && localPlayerPatch != null && !localPlayerPatch.getEntityState().canSwitchHoldingItem() && minecraft.screen == null;
     }
 
@@ -984,7 +986,7 @@ public class ControlEngine implements IEventBasedEngine {
 	private void epicfight$moveInputEvent(MovementInputUpdateEvent event) {
 		if (this.playerpatch == null) {
 			// Di Fabric, patch pemain lokal bisa belum tersedia saat ClientPlayConnectionEvents.JOIN; ikat ulang di sini agar input Epic Fight tidak mati.
-			LocalPlayerPatch cachedPatch = EpicFightCapabilities.getCachedLocalPlayerPatch();
+			LocalPlayerPatch cachedPatch = EpicFightCapabilitiesClient.getCachedLocalPlayerPatch();
 
 			if (cachedPatch != null) {
 				this.reloadPlayerPatch(cachedPatch);
