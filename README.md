@@ -13,6 +13,10 @@ Progress, build logs and test reports: [issue #1](https://github.com/m4zmur/epic
 > The release pages stay online as a progress log, but **the jar is not attached** — the
 > bundled assets are All Rights Reserved. If you want to try a build, DM **@mura#5666**
 > (`murawashere`) on Discord.
+>
+> A fresh clone only contains the GPLv3 code: there is no `assets/` folder, so it still
+> compiles but the resulting jar has no textures, sounds or animations. Personal builds
+> need the ARR assets placed locally.
 
 ---
 
@@ -135,6 +139,10 @@ Progres, log build, dan laporan uji: [issue #1](https://github.com/m4zmur/epic-f
 > Halaman release tetap ada sebagai catatan progres, tapi **jar-nya tidak dilampirkan** —
 > aset di dalamnya All Rights Reserved. Kalau mau coba build-nya, DM **@mura#5666**
 > (`murawashere`) di Discord.
+>
+> Clone baru cuma berisi kode GPLv3: tidak ada folder `assets/`, jadi masih bisa
+> dikompilasi tapi jar yang dihasilkan tanpa tekstur, suara, atau animasi. Build pribadi
+> butuh aset ARR yang ditaruh sendiri secara lokal.
 
 ## Minecraft 1.21.1 — Epic Fight 21.17.3
 
