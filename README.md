@@ -30,7 +30,7 @@ Fabric port based on the community 1.21.1 port `remmaou/EpicFight`
 - **Forge Config API Port 21.1.6 is bundled** inside the jar (jar-in-jar)
 - Optional: Mod Menu for the in-game config screen
 - Build output: `build/libs/epicfight-fabric-21.17.3-fabric.1.jar`
-- Client startup and world load verified locally (integrated server); see issue #1
+- Client startup, world load and **dedicated server** boot verified locally; see issue #1
 - Includes the Nightfall add-on: Crimson Moon scythe, Shadow, Yamato, skills,
   animations, particles and 3D weapon meshes
 
@@ -58,15 +58,30 @@ gradlew.bat runClient --args="--quickPlaySingleplayer world"
 
 Optional compat modules: `gradlew.bat build -Pcompat=iris,playeranimator,firstperson,skinlayers3d`.
 
+### Flashback replays
+
+1. Put **Flashback** (Fabric, 1.21.x) next to the Epic Fight jar.
+2. Start a recording, fight with weapons/skills, then stop it and open the replay.
+3. Attacks, skills and dodges should look the same as they did live.
+
+While a recording is active Epic Fight keeps client-side prediction and echoes the
+resulting animation packets back to the recording client, so the replay file contains the
+same animation stream a live client receives.
+
 ### Notes
 
 - The upstream port had never been compiled by its author; the first build here
   needed two compile fixes (Nightfall data-key registry name, missing `LOCKON_ROTATE`
   entity state) plus one runtime fix (three animation builders sharing the `efn`
   namespace). See the commit history for the exact patches.
-- **Dedicated servers are not supported yet.** Common classes still reference client
-  classes (`LocalPlayer`), which Fabric rejects in a server environment. Singleplayer
-  and LAN worlds (integrated server) are unaffected.
+- **Dedicated servers are supported.** The platform layer is Fabric-native: packets are
+  registered and sent with `PayloadTypeRegistry` + `ServerPlayNetworking`/`ClientPlayNetworking`,
+  clientbound handlers live in client-only classes, and client events are dispatched through
+  Epic Fight's own typed event hooks instead of a NeoForge-style bus. Registries use Fabric
+  registry callbacks, so a server never loads client classes.
+- **Flashback replays** work by echoing Epic Fight's client-predicted animations back to the
+  recording client while a recording is active (`compat/flashback/FlashbackCompat`), so the
+  recorded payload stream contains the same packets a normal client receives.
 - Geckolib, AzureLib, Controlify, JEI, Shoulder Surfing, KubeJS and Curios compat are
   not ported.
 
@@ -124,7 +139,7 @@ diperbaiki dan diverifikasi secara lokal di repo ini.
 - **Forge Config API Port 21.1.6 sudah dibundel** di dalam jar (jar-in-jar)
 - Opsional: Mod Menu untuk layar config di dalam game
 - Hasil build: `build/libs/epicfight-fabric-21.17.3-fabric.1.jar`
-- Startup client dan load dunia sudah diverifikasi lokal (integrated server); lihat issue #1
+- Startup client, load dunia, dan boot **dedicated server** sudah diverifikasi lokal; lihat issue #1
 - Termasuk add-on Nightfall: sabit Crimson Moon, Shadow, Yamato, skill, animasi,
   partikel, dan mesh senjata 3D
 
@@ -152,15 +167,30 @@ gradlew.bat runClient --args="--quickPlaySingleplayer world"
 
 Modul kompat opsional: `gradlew.bat build -Pcompat=iris,playeranimator,firstperson,skinlayers3d`.
 
+### Replay Flashback
+
+1. Taruh **Flashback** (Fabric, 1.21.x) di samping jar Epic Fight.
+2. Mulai rekam, bertarung pakai senjata/skill, lalu stop dan buka replay-nya.
+3. Serangan, skill, dan dodge harus tampil sama seperti saat dimainkan langsung.
+
+Selama merekam, Epic Fight tetap memakai prediksi di sisi client dan menggemakan paket
+animasi hasilnya kembali ke client yang merekam, jadi file replay berisi stream animasi yang
+sama dengan yang diterima client saat bermain.
+
 ### Catatan
 
 - Port upstream belum pernah dikompilasi oleh pembuatnya; build pertama di sini butuh
   dua perbaikan kompilasi (nama registry data-key Nightfall, `LOCKON_ROTATE` entity state
   yang hilang) plus satu perbaikan runtime (tiga animation builder memakai namespace `efn`
   yang sama). Patch detailnya ada di riwayat commit.
-- **Dedicated server belum didukung.** Kelas common masih mereferensikan kelas client
-  (`LocalPlayer`), yang ditolak Fabric di environment server. Dunia singleplayer dan LAN
-  (integrated server) tidak terpengaruh.
+- **Dedicated server didukung.** Lapisan platform sudah Fabric-native: paket didaftarkan dan
+  dikirim lewat `PayloadTypeRegistry` + `ServerPlayNetworking`/`ClientPlayNetworking`, handler
+  clientbound ada di kelas client-only, dan event client dikirim lewat event hook bertipe milik
+  Epic Fight sendiri, bukan bus gaya NeoForge. Registry memakai callback registry Fabric, jadi
+  server tidak pernah memuat kelas client.
+- **Replay Flashback** jalan dengan menggemakan animasi hasil prediksi client Epic Fight kembali
+  ke client yang sedang merekam (`compat/flashback/FlashbackCompat`), jadi paket yang terekam
+  sama dengan yang diterima client normal.
 - Kompat Geckolib, AzureLib, Controlify, JEI, Shoulder Surfing, KubeJS, dan Curios belum
   diporting.
 
