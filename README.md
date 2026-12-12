@@ -63,7 +63,7 @@ Optional compat modules: `gradlew.bat build -Pcompat=iris,playeranimator,firstpe
 - The upstream port had never been compiled by its author; the first build here
   needed two compile fixes (Nightfall data-key registry name, missing `LOCKON_ROTATE`
   entity state) plus one runtime fix (three animation builders sharing the `efn`
-  namespace). Details in [`PORTING-REPORT.md`](PORTING-REPORT.md).
+  namespace). See the commit history for the exact patches.
 - **Dedicated servers are not supported yet.** Common classes still reference client
   classes (`LocalPlayer`), which Fabric rejects in a server environment. Singleplayer
   and LAN worlds (integrated server) are unaffected.
@@ -77,8 +77,6 @@ Optional compat modules: `gradlew.bat build -Pcompat=iris,playeranimator,firstpe
 | `.` (repo root) | The 1.21.1 Gradle project — build from here |
 | `src/` | Mod source (Java + resources) |
 | `libs/` | Local dependency jars |
-| `PORTING-REPORT.md` | 1.21.1 porting report |
-| `NIGHTFALL_PORT.md` | Nightfall weapons port notes |
 
 ## Legal
 
@@ -159,7 +157,7 @@ Modul kompat opsional: `gradlew.bat build -Pcompat=iris,playeranimator,firstpers
 - Port upstream belum pernah dikompilasi oleh pembuatnya; build pertama di sini butuh
   dua perbaikan kompilasi (nama registry data-key Nightfall, `LOCKON_ROTATE` entity state
   yang hilang) plus satu perbaikan runtime (tiga animation builder memakai namespace `efn`
-  yang sama). Detail di [`PORTING-REPORT.md`](PORTING-REPORT.md).
+  yang sama). Patch detailnya ada di riwayat commit.
 - **Dedicated server belum didukung.** Kelas common masih mereferensikan kelas client
   (`LocalPlayer`), yang ditolak Fabric di environment server. Dunia singleplayer dan LAN
   (integrated server) tidak terpengaruh.
@@ -173,8 +171,6 @@ Modul kompat opsional: `gradlew.bat build -Pcompat=iris,playeranimator,firstpers
 | `.` (root repo) | Proyek Gradle 1.21.1 — build dari sini |
 | `src/` | Source mod (Java + resources) |
 | `libs/` | Jar dependency lokal |
-| `PORTING-REPORT.md` | Laporan porting 1.21.1 |
-| `NIGHTFALL_PORT.md` | Catatan port senjata Nightfall |
 
 ## Legal
 
