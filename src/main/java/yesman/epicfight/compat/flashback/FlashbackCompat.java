@@ -1,6 +1,7 @@
 package yesman.epicfight.compat.flashback;
 
 import net.fabricmc.loader.api.FabricLoader;
+import yesman.epicfight.main.EpicFightMod;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
@@ -25,6 +26,7 @@ public final class FlashbackCompat {
     private static volatile boolean reflectionResolved = false;
     private static volatile Field recorderField = null;
     private static volatile Method readyToWriteMethod = null;
+    private static volatile boolean recording = false;
 
     private FlashbackCompat() {}
 
@@ -34,30 +36,42 @@ public final class FlashbackCompat {
             return false;
         }
 
+        boolean isRecording;
+
         try {
             if (!reflectionResolved) {
                 resolveReflection();
             }
 
             if (recorderField == null) {
-                return false;
+                isRecording = false;
+            } else {
+                Object recorder = recorderField.get(null);
+
+                if (recorder == null) {
+                    isRecording = false;
+                } else if (readyToWriteMethod != null) {
+                    isRecording = (Boolean) readyToWriteMethod.invoke(recorder);
+                } else {
+                    isRecording = true;
+                }
             }
-
-            Object recorder = recorderField.get(null);
-
-            if (recorder == null) {
-                return false;
-            }
-
-            if (readyToWriteMethod != null) {
-                return (Boolean) readyToWriteMethod.invoke(recorder);
-            }
-
-            return true;
         } catch (Throwable ignored) {
             // Flashback internals changed or the recording is shutting down; fall back to normal behaviour.
-            return false;
+            isRecording = false;
         }
+
+        if (isRecording != recording) {
+            recording = isRecording;
+
+            if (isRecording) {
+                EpicFightMod.LOGGER.info("Flashback recording started; Epic Fight animations are echoed to the recording client.");
+            } else {
+                EpicFightMod.LOGGER.info("Flashback recording finished; Epic Fight uses local animation prediction again.");
+            }
+        }
+
+        return isRecording;
     }
 
     private static void resolveReflection() {
@@ -68,6 +82,7 @@ public final class FlashbackCompat {
             recorderField = flashback.getField("RECORDER");
             Class<?> recorderClass = Class.forName("com.moulberry.flashback.record.Recorder");
             readyToWriteMethod = recorderClass.getMethod("readyToWrite");
+            EpicFightMod.LOGGER.info("Flashback detected; replay-friendly animation echo is available.");
         } catch (Throwable ignored) {
             recorderField = null;
             readyToWriteMethod = null;

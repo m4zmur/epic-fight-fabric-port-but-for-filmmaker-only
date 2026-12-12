@@ -345,7 +345,11 @@ public interface EpicFightClientBoundPayloadHandler {
 			switch(data.feedbackType()) {
 			case EXECUTED -> {
 				SkillContainer skillContainer = playerpatch.getSkill(data.skillSlot());
-				skillContainer.getSkill().executeOnClient(skillContainer, data.arguments());
+
+				// Replays (and late-arriving feedback) can deliver feedback before the skill list is synced.
+				if (skillContainer.getSkill() != null) {
+					skillContainer.getSkill().executeOnClient(skillContainer, data.arguments());
+				}
 			}
 			case HOLDING_START -> {
 				SkillContainer container = playerpatch.getSkill(data.skillSlot());
@@ -357,7 +361,10 @@ public interface EpicFightClientBoundPayloadHandler {
 			}
 			case EXPIRED -> {
 				SkillContainer skillContainer = playerpatch.getSkill(data.skillSlot());
-				skillContainer.getSkill().cancelOnClient(skillContainer, data.arguments());
+
+				if (skillContainer.getSkill() != null) {
+					skillContainer.getSkill().cancelOnClient(skillContainer, data.arguments());
+				}
 			}
 			default -> {}
 			}
