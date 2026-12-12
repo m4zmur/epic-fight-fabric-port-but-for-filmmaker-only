@@ -6,6 +6,7 @@ Personal port of the official **Epic Fight 20.15.2** (Forge, 1.20.1, GPL) source
 
 - Minecraft **1.20.1**, Fabric Loader **0.19.2+**, Java **17+**
 - Requires **Fabric API 0.92.8+1.20.1**
+- **Download:** [v20.15.2 release](https://github.com/m4zmur/epic-fight-port-fabric/releases/tag/v20.15.2)
 - Build output: `fabric/build/libs/epic-fight-20.15.2-mc1.20.1-fabric.jar`
 
 ## Build
