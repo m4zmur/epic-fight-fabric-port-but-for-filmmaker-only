@@ -1,22 +1,27 @@
 # Epic Fight — personal Fabric ports
 
-Two personal-use Fabric ports of the official **Epic Fight** sources (GPL code, All
-Rights Reserved assets). Each folder is a complete, buildable Gradle project.
+Two personal-use Fabric ports of the official **Epic Fight** sources. This repo is the
+**ingredient list**: the GPLv3 Java source, the porting notes and the exact build steps.
+Clone it, build it yourself, and you get your own jar.
 
-| Port | Minecraft | Version | Download |
+**All assets (textures, models, sounds, animations, native libs) are All Rights Reserved**
+by the Epic Fight Team, so they are *not* included here. Only the code is shared.
+
+| Port | Minecraft | Version | Progress |
 |---|---|---|---|
 | [`fabric/`](fabric/) | 1.20.1 | Epic Fight 20.15.2 | [v20.15.2](https://github.com/m4zmur/epic-fight-port-fabric/releases/tag/v20.15.2) |
 | [`fabric-1.21.1/`](fabric-1.21.1/) | 1.21.1 | Epic Fight 21.17.3 | [v21.17.3-mc1.21.1](https://github.com/m4zmur/epic-fight-port-fabric/releases/tag/v21.17.3-mc1.21.1) |
 
 Progress, build logs and test reports: [issue #1](https://github.com/m4zmur/epic-fight-port-fabric/issues/1).
 
-> The release pages stay online as a progress log, but **the jar is not attached** — the
-> bundled assets are All Rights Reserved. If you want to try a build, DM **@mura#5666**
-> (`murawashere`) on Discord.
+> **No jar is attached anywhere** — the idea is that you build it yourself from this
+> source. If you just want the finished jar, DM **@mura#5666** (`murawashere`) on
+> Discord. Personal use only; please don't redistribute the jar or its assets.
 >
-> A fresh clone only contains the GPLv3 code: there is no `assets/` folder, so it still
-> compiles but the resulting jar has no textures, sounds or animations. Personal builds
-> need the ARR assets placed locally.
+> A fresh clone has no `assets/` folder: it compiles fine, but the jar will have no
+> textures, sounds or animations. If you have the ARR assets, drop them into
+> `fabric/src/main/resources/assets/` or `fabric-1.21.1/src/main/resources/assets/`
+> locally before building.
 
 ---
 
@@ -126,23 +131,28 @@ Epic Fight is created by Yesman and contributors: <https://github.com/Epic-Fight
 
 # Epic Fight — port Fabric pribadi
 
-Dua port Fabric untuk pemakaian pribadi dari source resmi **Epic Fight** (kode GPL,
-aset All Rights Reserved). Tiap folder adalah proyek Gradle lengkap yang bisa di-build.
+Dua port Fabric untuk pemakaian pribadi dari source resmi **Epic Fight**. Repo ini isinya
+**bahan-bahannya**: source Java GPLv3, catatan porting, dan langkah build yang jelas.
+Clone, build sendiri, hasilnya jar kamu sendiri.
 
-| Port | Minecraft | Versi | Download |
+**Semua aset (tekstur, model, suara, animasi, native lib) All Rights Reserved** milik
+Epic Fight Team, jadi *tidak* disertakan di sini. Yang dibagikan cuma kodenya.
+
+| Port | Minecraft | Versi | Progres |
 |---|---|---|---|
 | [`fabric/`](fabric/) | 1.20.1 | Epic Fight 20.15.2 | [v20.15.2](https://github.com/m4zmur/epic-fight-port-fabric/releases/tag/v20.15.2) |
 | [`fabric-1.21.1/`](fabric-1.21.1/) | 1.21.1 | Epic Fight 21.17.3 | [v21.17.3-mc1.21.1](https://github.com/m4zmur/epic-fight-port-fabric/releases/tag/v21.17.3-mc1.21.1) |
 
 Progres, log build, dan laporan uji: [issue #1](https://github.com/m4zmur/epic-fight-port-fabric/issues/1).
 
-> Halaman release tetap ada sebagai catatan progres, tapi **jar-nya tidak dilampirkan** —
-> aset di dalamnya All Rights Reserved. Kalau mau coba build-nya, DM **@mura#5666**
-> (`murawashere`) di Discord.
+> **Jar tidak dilampirkan di mana pun** — niatnya biar kalian build sendiri dari source
+> ini. Kalau cuma mau jar siap pakai, DM **@mura#5666** (`murawashere`) di Discord.
+> Hanya untuk pemakaian pribadi; jangan didistribusikan ulang jar atau asetnya.
 >
-> Clone baru cuma berisi kode GPLv3: tidak ada folder `assets/`, jadi masih bisa
-> dikompilasi tapi jar yang dihasilkan tanpa tekstur, suara, atau animasi. Build pribadi
-> butuh aset ARR yang ditaruh sendiri secara lokal.
+> Clone baru tidak punya folder `assets/`: kodenya tetap bisa dikompilasi, tapi jar-nya
+> tanpa tekstur, suara, atau animasi. Kalau punya aset ARR-nya, taruh lokal di
+> `fabric/src/main/resources/assets/` atau `fabric-1.21.1/src/main/resources/assets/`
+> sebelum build.
 
 ## Minecraft 1.21.1 — Epic Fight 21.17.3
 
