@@ -2,7 +2,7 @@ package yesman.epicfight.compat;
 
 import yesman.epicfight.platform.fabric.shim.bus.IEventBus;
 
-/// Kept so that compatibility modules can be ported one at a time (see _pending/compat and PORTING_STATUS.md).
+/// Kept so that compatibility modules can be ported one at a time (see PORTING_STATUS.md).
 public interface ICompatModule {
 	void onModEventBus(IEventBus eventBus);
 

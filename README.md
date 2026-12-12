@@ -77,7 +77,6 @@ Optional compat modules: `gradlew.bat build -Pcompat=iris,playeranimator,firstpe
 | `.` (repo root) | The 1.21.1 Gradle project — build from here |
 | `src/` | Mod source (Java + resources) |
 | `libs/` | Local dependency jars |
-| `tools/` | Helper scripts (MC asset download, source grab) |
 | `PORTING-REPORT.md` | 1.21.1 porting report |
 | `NIGHTFALL_PORT.md` | Nightfall weapons port notes |
 | `README-UPSTREAM.md` | Upstream Epic Fight README |
@@ -175,7 +174,6 @@ Modul kompat opsional: `gradlew.bat build -Pcompat=iris,playeranimator,firstpers
 | `.` (root repo) | Proyek Gradle 1.21.1 — build dari sini |
 | `src/` | Source mod (Java + resources) |
 | `libs/` | Jar dependency lokal |
-| `tools/` | Skrip bantu (download aset MC, ambil source) |
 | `PORTING-REPORT.md` | Laporan porting 1.21.1 |
 | `NIGHTFALL_PORT.md` | Catatan port senjata Nightfall |
 | `README-UPSTREAM.md` | README asli Epic Fight |

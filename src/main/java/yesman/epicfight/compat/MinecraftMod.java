@@ -2,7 +2,7 @@ package yesman.epicfight.compat;
 
 import org.jetbrains.annotations.NotNull;
 
-/// Mods Epic Fight integrates with. The per-mod compatibility modules are not ported yet (see _pending/compat),
+/// Mods Epic Fight integrates with. The per-mod compatibility modules are not ported yet (see PORTING_STATUS.md),
 /// so this only keeps the identifiers other code asks for.
 public enum MinecraftMod {
 	SIMPLY_TOOLTIPS("simplytooltips", true);

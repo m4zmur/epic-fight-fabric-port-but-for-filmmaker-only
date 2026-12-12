@@ -94,9 +94,9 @@ Hasil: game sudah sampai menu utama (93 mod), tetapi log menunjukkan satu crash 
   - Always in the core build: Better Third Person, Iris (compute-shader init; block renderer used if the Sodium module is built).
   - Optional (`./gradlew build -Pcompat=iris,playeranimator,firstperson`, sources in `src/compat/<module>/java`): Iris+Sodium fake block renderer, PlayerAnimator, First Person Model.
     The GitHub workflow builds each of them as a separate job; a failed one does not affect the core jar. Library versions are in `gradle.properties` (only the Sodium coordinate pattern was checked; the rest are guesses).
-  - Still in `_pending/compat` (not ported): Geckolib, AzureLib, SkinLayers3D, Wildfire Female Gender, Simply Tooltips, Controlify, Shoulder Surfing, JEI, KubeJS, Curios (needs Trinkets/Accessories), PlayerRevive, MCreator, Vampirism, Werewolves.
+  - Not ported yet: Geckolib, AzureLib, SkinLayers3D, Wildfire Female Gender, Simply Tooltips, Controlify, Shoulder Surfing, JEI, KubeJS, Curios (needs Trinkets/Accessories), PlayerRevive, MCreator, Vampirism, Werewolves.
 - Fixed: `build.gradle` used to exclude `yesman/epicfight/compat/**`, which also removed `ICompatModule`/`MinecraftMod` that `RenderEngine` imports (compile error).
-- Data generators (`_pending/datagen`) removed from the build.
+- Data generators were removed from the build.
 - `Rarity` "unique" (green) falls back to UNCOMMON. Nothing in the code or datapacks references `UNIQUE`, so there is no visible effect today.
 - Skill-book icons per category: done with plain item-model overrides (`skillbook.json` + property `epicfight:skill` returning 1..5). Categories added by addons use the default icon.
 - Camera roll: applied in `MixinGameRendererEvents` (unverified). `AFTER_TRIPWIRE_BLOCKS` render stage is still approximated by `AFTER_TRANSLUCENT`.
