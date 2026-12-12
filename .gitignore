@@ -9,9 +9,24 @@ fabric/.classpath
 fabric/.settings/
 fabric/.factorypath
 
+fabric-1.21.1/.gradle/
+fabric-1.21.1/build/
+fabric-1.21.1/.loom/
+fabric-1.21.1/out/
+fabric-1.21.1/bin/
+fabric-1.21.1/.project
+fabric-1.21.1/.classpath
+fabric-1.21.1/.settings/
+fabric-1.21.1/.factorypath
+
 # ---- Dev runtime (world, logs, downloaded assets) ----
 fabric/run/
 fabric/*.log
+fabric-1.21.1/run/
+fabric-1.21.1/*.log
+
+# ---- Local working copy of the 1.21.1 build (published as fabric-1.21.1/) ----
+fabric121/
 
 # ---- Local reference trees & backups (large, third-party) ----
 reference/

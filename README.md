@@ -1,6 +1,57 @@
-# Epic Fight 20.15.2 — Fabric 1.20.1 port
+# Epic Fight — personal Fabric ports
 
-Personal port of the official **Epic Fight 20.15.2** (Forge, 1.20.1, GPL) source to
+Two personal-use Fabric ports of the official **Epic Fight** sources (GPL code, All
+Rights Reserved assets). Each folder is a complete, buildable Gradle project.
+
+| Port | Minecraft | Version | Download |
+|---|---|---|---|
+| [`fabric/`](fabric/) | 1.20.1 | Epic Fight 20.15.2 | [v20.15.2](https://github.com/m4zmur/epic-fight-port-fabric/releases/tag/v20.15.2) |
+| [`fabric-1.21.1/`](fabric-1.21.1/) | 1.21.1 | Epic Fight 21.17.3 | [v21.17.3-mc1.21.1](https://github.com/m4zmur/epic-fight-port-fabric/releases/tag/v21.17.3-mc1.21.1) |
+
+Progress, build logs and test reports: [issue #1](https://github.com/m4zmur/epic-fight-port-fabric/issues/1).
+
+---
+
+## Minecraft 1.21.1 — Epic Fight 21.17.3
+
+Fabric port based on the community 1.21.1 port `remmaou/EpicFight`
+(`21.17.3-fabric.1`), fixed and verified locally in this repository.
+
+- Minecraft **1.21.1**, Fabric Loader **0.16.14+**, Java **21**
+- Requires **Fabric API 0.116.11+1.21.1**
+- **Forge Config API Port 21.1.6 is bundled** inside the jar (jar-in-jar)
+- Optional: Mod Menu for the in-game config screen
+- Build output: `fabric-1.21.1/build/libs/epicfight-fabric-21.17.3-fabric.1.jar`
+- Includes the Nightfall add-on: Crimson Moon scythe, Shadow, Yamato, skills,
+  animations, particles and 3D weapon meshes
+
+### Build
+
+```bat
+set JAVA_HOME=C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot
+cd fabric-1.21.1
+gradlew.bat build
+```
+
+Optional compat modules: `gradlew.bat build -Pcompat=iris,playeranimator,firstperson,skinlayers3d`.
+
+### Notes
+
+- The upstream port had never been compiled by its author; the first build here
+  needed two compile fixes (Nightfall data-key registry name, missing `LOCKON_ROTATE`
+  entity state) plus one runtime fix (three animation builders sharing the `efn`
+  namespace). Details in [`fabric-1.21.1/PORTING-REPORT.md`](fabric-1.21.1/PORTING-REPORT.md).
+- **Dedicated servers are not supported yet.** Common classes still reference client
+  classes (`LocalPlayer`), which Fabric rejects in a server environment. Singleplayer
+  and LAN worlds (integrated server) are unaffected.
+- Geckolib, AzureLib, Controlify, JEI, Shoulder Surfing, KubeJS and Curios compat are
+  not ported; see the upstream `PORTING_STATUS.md`.
+
+---
+
+## Minecraft 1.20.1 — Epic Fight 20.15.2
+
+Personal port of the official **Epic Fight 20.15.2** (Forge, 1.20.1) source to
 **Fabric 1.20.1**. Built on top of the community Fabric port `20.14.17`, with the
 20.15.2 model-rebake / armor-deformation system merged in.
 
@@ -9,7 +60,7 @@ Personal port of the official **Epic Fight 20.15.2** (Forge, 1.20.1, GPL) source
 - **Download:** [v20.15.2 release](https://github.com/m4zmur/epic-fight-port-fabric/releases/tag/v20.15.2)
 - Build output: `fabric/build/libs/epic-fight-20.15.2-mc1.20.1-fabric.jar`
 
-## Build
+### Build
 
 ```bat
 set JAVA_HOME=C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot
@@ -20,15 +71,7 @@ gradlew.bat build
 Toolchain is Java 21 with `release 17`. Loom resolves every dependency from Modrinth —
 no local jars or private paths needed.
 
-## Layout
-
-| Path | Contents |
-|---|---|
-| `fabric/` | The Gradle project (this is what you build) |
-| `tools/` | Helper scripts (MC asset download, source grab) |
-| `PORTING-NOTES.md` | Detailed porting notes, what changed, known log noise |
-
-## What's in the 20.15.2 merge
+### What's in the 20.15.2 merge
 
 - New armor "rebake" system — `yesman/epicfight/api/client/model/rebake/**` (28 classes)
 - `SyncedModelLayer`, rewritten `PatchedLivingEntityRenderer` / `PresetRenderer` layer flow
@@ -41,12 +84,26 @@ no local jars or private paths needed.
 Not ported: Curios and AzureLib compat (no Fabric 1.20.1 dependency available).
 See `PORTING-NOTES.md` for the full list.
 
+---
+
+## Layout
+
+| Path | Contents |
+|---|---|
+| `fabric/` | 1.20.1 Gradle project |
+| `fabric-1.21.1/` | 1.21.1 Gradle project |
+| `tools/` | Helper scripts (MC asset download, source grab) |
+| `PORTING-NOTES.md` | 1.20.1 porting notes |
+| `fabric-1.21.1/PORTING-REPORT.md` | 1.21.1 porting report |
+| `fabric-1.21.1/NIGHTFALL_PORT.md` | Nightfall weapons port notes |
+
 ## Legal
 
 - Java source is derived from the official Epic Fight sources, licensed **GPLv3** —
-  see `fabric/LICENSE`.
+  see `fabric/LICENSE` and `fabric-1.21.1/LICENSE`.
 - **All assets** (textures, models, sounds, animations, native libs) are
-  **All Rights Reserved** by the Epic Fight Team — see `fabric/LICENSE-ASSETS`.
-  They are included only for personal use. Do not redistribute this jar or its assets.
+  **All Rights Reserved** by the Epic Fight Team — see the `LICENSE-ASSETS` files in
+  each project. They are included only for personal use. Do not redistribute these
+  jars or their assets.
 
 Epic Fight is created by Yesman and contributors: <https://github.com/Epic-Fight/epicfight>
