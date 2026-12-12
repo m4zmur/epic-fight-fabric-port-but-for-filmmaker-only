@@ -1,14 +1,4 @@
 # ---- Gradle / Fabric Loom ----
-fabric/.gradle/
-fabric/build/
-fabric/.loom/
-fabric/out/
-fabric/bin/
-fabric/.project
-fabric/.classpath
-fabric/.settings/
-fabric/.factorypath
-
 fabric-1.21.1/.gradle/
 fabric-1.21.1/build/
 fabric-1.21.1/.loom/
@@ -20,8 +10,6 @@ fabric-1.21.1/.settings/
 fabric-1.21.1/.factorypath
 
 # ---- Dev runtime (world, logs, downloaded assets) ----
-fabric/run/
-fabric/*.log
 fabric-1.21.1/run/
 fabric-1.21.1/*.log
 
@@ -30,7 +18,6 @@ fabric121/
 
 # ---- Local reference trees & backups (large, third-party) ----
 reference/
-backup-20.14.17/
 
 # ---- Built artifacts (share via GitHub Releases, not the repo) ----
 dist/*.jar
@@ -38,7 +25,6 @@ dist/*.jar
 # ---- All Rights Reserved assets (local only, never published) ----
 # Epic Fight / Nightfall textures, models, sounds, animations, shaders and
 # native libraries are ARR. They stay on disk so a personal build still works.
-fabric/src/main/resources/assets/
 fabric-1.21.1/src/main/resources/assets/
 
 # ---- IDE / OS ----
