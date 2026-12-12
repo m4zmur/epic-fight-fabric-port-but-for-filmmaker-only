@@ -15,7 +15,7 @@ by the Epic Fight Team, so they are *not* included here. Only the code is shared
 Progress, build logs and test reports: [issue #1](https://github.com/m4zmur/epic-fight-port-fabric/issues/1).
 
 > **No jar is attached anywhere** — the idea is that you build it yourself from this
-> source. If you just want the finished jar, DM **@mura#5666** (`murawashere`) on
+> source. If you just want the finished jar, DM **mura#5666** (`murawashere`) on
 > Discord. Personal use only; please don't redistribute the jar or its assets.
 >
 > A fresh clone has no `assets/` folder: it compiles fine, but the jar will have no
@@ -121,7 +121,7 @@ See `PORTING-NOTES.md` for the full list.
 - **The ARR assets are not part of this repository and are not attached to the
   releases.** Only the GPLv3 Java source and the porting notes are published here;
   `assets/` folders exist only in a local build tree. Release pages are kept as a
-  progress record. To try a build, DM **@mura#5666** (`murawashere`) on Discord.
+  progress record. To try a build, DM **mura#5666** (`murawashere`) on Discord.
 
 Epic Fight is created by Yesman and contributors: <https://github.com/Epic-Fight/epicfight>
 
@@ -146,7 +146,7 @@ Epic Fight Team, jadi *tidak* disertakan di sini. Yang dibagikan cuma kodenya.
 Progres, log build, dan laporan uji: [issue #1](https://github.com/m4zmur/epic-fight-port-fabric/issues/1).
 
 > **Jar tidak dilampirkan di mana pun** — niatnya biar kalian build sendiri dari source
-> ini. Kalau cuma mau jar siap pakai, DM **@mura#5666** (`murawashere`) di Discord.
+> ini. Kalau cuma mau jar siap pakai, DM **mura#5666** (`murawashere`) di Discord.
 > Hanya untuk pemakaian pribadi; jangan didistribusikan ulang jar atau asetnya.
 >
 > Clone baru tidak punya folder `assets/`: kodenya tetap bisa dikompilasi, tapi jar-nya
@@ -246,6 +246,6 @@ Lihat `PORTING-NOTES.md` untuk daftar lengkap.
 - **Aset ARR tidak ada di repo ini dan tidak dilampirkan di release.** Yang dipublikasikan
   hanya source Java GPLv3 dan catatan porting; folder `assets/` cuma ada di build lokal.
   Halaman release tetap dipertahankan sebagai catatan progres. Kalau mau coba build-nya,
-  DM **@mura#5666** (`murawashere`) di Discord.
+  DM **mura#5666** (`murawashere`) di Discord.
 
 Epic Fight dibuat oleh Yesman dan kontributor: <https://github.com/Epic-Fight/epicfight>
