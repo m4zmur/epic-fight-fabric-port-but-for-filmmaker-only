@@ -36,9 +36,24 @@ Fabric port based on the community 1.21.1 port `remmaou/EpicFight`
 
 ### Build
 
+Needs **Java 21** on your `PATH` (nothing else to configure):
+
+```bat
+gradlew.bat build
+```
+
+Output: `build/libs/epicfight-fabric-21.17.3-fabric.1.jar` (and `-sources.jar`).
+If `java -version` is not 21, set `JAVA_HOME` to a JDK 21 first:
+
 ```bat
 set JAVA_HOME=C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot
-gradlew.bat build
+```
+
+Run the game:
+
+```bat
+gradlew.bat runClient
+gradlew.bat runClient --args="--quickPlaySingleplayer world"
 ```
 
 Optional compat modules: `gradlew.bat build -Pcompat=iris,playeranimator,firstperson,skinlayers3d`.
@@ -119,9 +134,24 @@ diperbaiki dan diverifikasi secara lokal di repo ini.
 
 ### Build
 
+Butuh **Java 21** di `PATH` (nggak perlu set apa-apa lagi):
+
+```bat
+gradlew.bat build
+```
+
+Hasil: `build/libs/epicfight-fabric-21.17.3-fabric.1.jar` (dan `-sources.jar`).
+Kalau `java -version` bukan 21, set `JAVA_HOME` ke JDK 21 dulu:
+
 ```bat
 set JAVA_HOME=C:\Program Files\Eclipse Adoptium\jdk-21.0.13.10002-hotspot
-gradlew.bat build
+```
+
+Jalanin game:
+
+```bat
+gradlew.bat runClient
+gradlew.bat runClient --args="--quickPlaySingleplayer world"
 ```
 
 Modul kompat opsional: `gradlew.bat build -Pcompat=iris,playeranimator,firstperson,skinlayers3d`.
