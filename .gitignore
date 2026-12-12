@@ -9,8 +9,6 @@ run-data/
 *.log
 
 # ---- Local working copies / reference trees (not part of the project) ----
-fabric121/
-reference/
 
 # ---- Built artifacts (share via GitHub Releases, not the repo) ----
 dist/*.jar
