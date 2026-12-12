@@ -22,6 +22,7 @@ Fabric port based on the community 1.21.1 port `remmaou/EpicFight`
 - **Forge Config API Port 21.1.6 is bundled** inside the jar (jar-in-jar)
 - Optional: Mod Menu for the in-game config screen
 - Build output: `fabric-1.21.1/build/libs/epicfight-fabric-21.17.3-fabric.1.jar`
+- Client startup and world load verified locally (integrated server); see issue #1
 - Includes the Nightfall add-on: Crimson Moon scythe, Shadow, Yamato, skills,
   animations, particles and 3D weapon meshes
 

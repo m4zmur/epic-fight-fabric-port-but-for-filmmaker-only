@@ -41,6 +41,11 @@ first locally verified build.
 3. `Animation builder namespace 'efn' already exists!` — three Nightfall animation
    classes each registered their own builder for the same namespace. They are now
    composed into a single `newBuilder("efn", ...)` in `NightfallMod`.
+4. Client crash in `EpicFightFabricClient.registerRenderers`:
+   `AuthenticationHelperImpl.loadPlayerSkin()` calls `PlayerInfo.getSkin()` while
+   `Minecraft.skinManager` is still null (the client entrypoint runs inside the
+   `Minecraft` constructor). The call now runs on `CLIENT_STARTED`, when the skin
+   manager exists.
 
 ### Existing upstream fixes kept
 
@@ -64,8 +69,14 @@ Details: `NIGHTFALL_PORT.md`, performance notes: `OPTIMASI.md`.
 | Test | Result |
 |---|---|
 | `gradlew build` | PASS (after fixes above) |
-| Client startup / world load | see issue #1 test log |
+| `runClient` (quick play, superflat world, integrated server) | PASS — resource reload finished, player joined the world, no crash |
 | Dedicated server | FAIL — known limitation, see below |
+
+Verified client run: `Player368 joined the game`, `Loaded 1399 advancements`,
+`Sound engine started`, no exception/crash report. Non-fatal log noise kept from
+upstream: `epicfight:weapon_data` empty on first load, some leftover
+`efn:biped/yamato/*` datapack animations without constructor info (skipped in dev),
+and the cosmetics web server connection failing while offline.
 
 ### Dedicated server limitation
 

@@ -141,6 +141,9 @@ public class EpicFightFabricClient implements ClientModInitializer {
 
         // FMLClientSetupEvent equivalent (needs a live GL context, so it runs once the client has started)
         ClientLifecycleEvents.CLIENT_STARTED.register(client -> {
+            // SkinManager doesn't exist yet during the client entrypoint (Minecraft constructor),
+            // so the local skin can only be resolved once the client has started.
+            yesman.epicfight.client.ClientEngine.getInstance().getAuthHelper().loadPlayerSkin();
             yesman.epicfight.client.renderer.shader.compute.loader.ComputeShaderProvider.checkIfSupports();
             yesman.epicfight.world.capabilities.provider.CommonEntityPatchProvider.ClientModule.registerClientPlayerPatches();
             yesman.epicfight.client.gui.screen.SkillBookScreen.registerIconItems();
@@ -195,7 +198,6 @@ public class EpicFightFabricClient implements ClientModInitializer {
         EntityRendererRegistry.register(yesman.epicfight.registry.entries.EpicFightEntityTypes.WITHER_GHOST_CLONE.get(), yesman.epicfight.client.renderer.entity.WitherGhostRenderer::new);
         EntityRendererRegistry.register(yesman.epicfight.registry.entries.EpicFightEntityTypes.WITHER_SKELETON_MINION.get(), yesman.epicfight.client.renderer.entity.WitherSkeletonMinionRenderer::new);
         BlockEntityRenderers.register(yesman.epicfight.registry.entries.EpicFightBlockEntities.FRACTURE.get(), yesman.epicfight.client.renderer.blockentity.FractureBlockRenderer::new);
-        yesman.epicfight.client.ClientEngine.getInstance().getAuthHelper().loadPlayerSkin();
 
         // Was RenderLevelStageEvent.RegisterStageEvent: item renderers need the game renderer to exist
         ClientLifecycleEvents.CLIENT_STARTED.register(client -> yesman.epicfight.client.renderer.patched.item.RenderItemBase.initItemRenderers(Minecraft.getInstance()));
