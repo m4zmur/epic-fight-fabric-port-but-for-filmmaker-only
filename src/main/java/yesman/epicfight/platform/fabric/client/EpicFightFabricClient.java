@@ -224,6 +224,12 @@ public class EpicFightFabricClient implements ClientModInitializer {
 
         // RegisterGuiLayersEvent
         HudRenderCallback.EVENT.register((guiGraphics, deltaTracker) -> {
+            // Filmmaker default: no Epic Fight HUD at all. The HUD location screen still previews everything so it stays editable.
+            if (yesman.epicfight.config.ClientConfig.hideIngameHud
+                && !(Minecraft.getInstance().screen instanceof yesman.epicfight.client.gui.screen.config.HUDLocationsScreen)) {
+                return;
+            }
+
             var engine = yesman.epicfight.client.events.engine.RenderEngine.getInstance();
             engine.battleModeHUD.renderStaminaBar(guiGraphics, deltaTracker);
             engine.battleModeHUD.renderNormalSkills(guiGraphics, deltaTracker);

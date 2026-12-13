@@ -37,6 +37,7 @@ public class ClientConfig {
     private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
 
     // UI
+    public static final BooleanValue HIDE_INGAME_HUD = BUILDER.comment("Hides the whole Epic Fight in-game HUD (stamina bar, skill icons, passives, charging bar). Recommended for recording.").define("ingame.ui.hide_ingame_hud", () -> true);
     public static final BooleanValue SHOW_TARGET_INDICATOR = BUILDER.define("ingame.show_target_indicator", () -> true);
     public static final EnumValue<HealthBarVisibility> HEALTH_BAR_VISIBILITY = BUILDER.defineEnum("ingame.health_bar_show_option", HealthBarVisibility.HURT);
     public static final BooleanValue SHOW_EPICFIGHT_ATTRIBUTES_IN_TOOLTIP = BUILDER.define("ingame.show_epicfight_attributes", () -> true);
@@ -193,6 +194,7 @@ public class ClientConfig {
     public static Set<Item> miningCategorizedItems;
 
     // UI Config values
+    public static boolean hideIngameHud;
     public static boolean showTargetIndicator;
     public static HealthBarVisibility healthBarVisibility;
     public static boolean showEpicFightAttributesInTooltip;
@@ -275,6 +277,7 @@ public class ClientConfig {
                 .map(itemName -> BuiltInRegistries.ITEM.get(ResourceLocation.parse(itemName)))
                 .collect(Collectors.toSet());
 
+        hideIngameHud = HIDE_INGAME_HUD.get();
         showTargetIndicator = SHOW_TARGET_INDICATOR.get();
         healthBarVisibility = HEALTH_BAR_VISIBILITY.get();
         staminaBarX = STAMINA_BAR_X.get();
@@ -532,6 +535,14 @@ public class ClientConfig {
                 miningCategorizedItems.clear();
                 miningCategorizedItems.addAll(MINING_CATEGORIZED_ITEMS.get().stream().map(itemStr -> BuiltInRegistries.ITEM.get(ResourceLocation.parse(itemStr))).toList());
             });
+        }
+
+        if (hideIngameHud != HIDE_INGAME_HUD.get()) {
+            save.add(() -> {
+                HIDE_INGAME_HUD.set(hideIngameHud);
+                HIDE_INGAME_HUD.save();
+            });
+            discard.add(() -> hideIngameHud = HIDE_INGAME_HUD.get());
         }
 
         if (showTargetIndicator != SHOW_TARGET_INDICATOR.get()) {

@@ -313,6 +313,38 @@ public class EpicFightSettingScreen extends Screen {
                         15,
                         AnchoredWidget.HorizontalAnchorType.LEFT_RIGHT,
                         AnchoredWidget.VerticalAnchorType.TOP_HEIGHT,
+                        GUI_WIDGET_SETTINGS_UI_HIDE_HUD,
+                        this.textBox::setMessage,
+                        this::getHoveringSettingTitle,
+                        this::setHoveringSettingTitle,
+                        EpicFightSettingScreen.this::getFocusedWidgetFromTable
+                    )
+                )
+                .addWidget(
+                    new CheckBox(
+                        minecraft.font,
+                        9,
+                        12,
+                        0,
+                        12,
+                        AnchoredWidget.HorizontalAnchorType.RIGHT_WIDTH,
+                        AnchoredWidget.VerticalAnchorType.TOP_HEIGHT,
+                        () -> ClientConfig.hideIngameHud,
+                        value -> ClientConfig.hideIngameHud = value,
+                        Component.translatable(GUI_WIDGET_SETTINGS_UI_HIDE_HUD),
+                        false
+                    )
+                )
+                .newRow()
+                .addWidget(
+                    new SettingTitle(
+                        minecraft.font,
+                        this.widgetTable.nextX(4),
+                        125,
+                        0,
+                        15,
+                        AnchoredWidget.HorizontalAnchorType.LEFT_RIGHT,
+                        AnchoredWidget.VerticalAnchorType.TOP_HEIGHT,
                         GUI_WIDGET_SETTINGS_UI_TARGET_OUTLINER,
                         this.textBox::setMessage,
                         this::getHoveringSettingTitle,

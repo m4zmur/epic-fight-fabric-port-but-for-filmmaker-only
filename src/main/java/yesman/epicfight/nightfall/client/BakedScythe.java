@@ -266,10 +266,12 @@ public final class BakedScythe {
 	public static void drawSprite(PoseStack poseStack, VertexConsumer consumer, int light) {
 		PoseStack.Pose last = poseStack.last();
 		Matrix4f matrix = last.pose();
-		float[][] v = { {0, 0, 0, 1}, {1, 0, 1, 1}, {1, 1, 1, 0}, {0, 1, 0, 0} };
+		// Item space is centered on the origin (-0.5 .. 0.5) because ItemRenderer translates by (-0.5, -0.5, -0.5)
+		// before handing over to the BEWLR. Drawing 0..1 here made the icon twice too big and shifted by half a slot.
+		float[][] v = { {-0.5F, -0.5F, 0, 1}, {0.5F, -0.5F, 1, 1}, {0.5F, 0.5F, 1, 0}, {-0.5F, 0.5F, 0, 0} };
 		
 		for (float[] c : v) {
-			consumer.addVertex(matrix, c[0], c[1], 0.5F).setColor(1.0F, 1.0F, 1.0F, 1.0F).setUv(c[2], c[3])
+			consumer.addVertex(matrix, c[0], c[1], 0.0F).setColor(1.0F, 1.0F, 1.0F, 1.0F).setUv(c[2], c[3])
 				.setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(last, 0.0F, 0.0F, 1.0F);
 		}
 	}

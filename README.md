@@ -77,6 +77,16 @@ For third-person replay shots, set `advanced.disableThirdPersonCancel` to `true`
 `config/flashback/flashback.json` — Flashback otherwise forces the replay camera back to first
 person — then press F5 inside the replay.
 
+### Filmmaker mode
+
+- The whole Epic Fight in-game HUD (stamina bar, skill icons, passives, charging bar) is hidden
+  by default. Re-enable it with **Hide In-Game HUD** in the Epic Fight settings screen (UI tab)
+  or `ingame.ui.hide_ingame_hud=false` in `config/epicfight-client.toml`. The HUD editor still
+  previews every element, so positions stay editable.
+- Yamato (`yamato_dmc`, `yamato_dmc4`) inventory icons draw at the correct size and position
+  again, the blade geometry no longer loses triangles while moving, and the swing trail is a
+  slim blue arc instead of a giant purple wedge.
+
 ### Notes
 
 - The upstream port had never been compiled by its author; the first build here
@@ -193,6 +203,16 @@ pernah mengirim update tracking ke client yang merekam, karena itu perlu digemak
 Untuk shot replay sudut ketiga (third person), set `advanced.disableThirdPersonCancel` ke `true`
 di `config/flashback/flashback.json` — kalau tidak, Flashback memaksa kamera replay kembali ke
 first person — lalu tekan F5 di dalam replay.
+
+### Mode pembuat film
+
+- Seluruh HUD Epic Fight di dalam game (bar stamina, ikon skill, passive, bar charging) disembunyikan
+  secara default. Nyalakan lagi lewat **Hide In-Game HUD** di layar setting Epic Fight (tab UI)
+  atau `ingame.ui.hide_ingame_hud=false` di `config/epicfight-client.toml`. Editor posisi HUD tetap
+  menampilkan semua elemen, jadi posisinya masih bisa diatur.
+- Ikon inventori Yamato (`yamato_dmc`, `yamato_dmc4`) kembali tampil dengan ukuran dan posisi yang
+  benar, geometri bilah tidak lagi kehilangan segitiga saat pemain bergerak, dan trail ayunan
+  sekarang berupa busur biru tipis, bukan baji ungu raksasa.
 
 ### Catatan
 

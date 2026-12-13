@@ -26,6 +26,10 @@ import yesman.epicfight.model.armature.HumanoidArmature;
 public final class BakedMultiMesh {
 	private static final Map<String, BakedMultiMesh> CACHE = new HashMap<>();
 	private static final float JOINT_STRIDE = 100.0F;
+	/// Culling sisi belakang di CPU. DIMATIKAN: uji lama memakai posisi dunia (bukan arah pandang), sehingga separuh
+	/// segitiga hilang begitu pemain bergerak dan bilah terlihat bolong. Biarkan GPU (RenderType entityCutout) membuang
+	/// sisi belakang berdasarkan urutan titik.
+	private static final boolean CPU_CULLING = false;
 	
 	private final float[] pos;
 	private final float[] nrm;
@@ -135,7 +139,7 @@ public final class BakedMultiMesh {
 			float fy = nm.m01() * nx0 + nm.m11() * ny0 + nm.m21() * nz0;
 			float fz = nm.m02() * nx0 + nm.m12() * ny0 + nm.m22() * nz0;
 			
-			if (fx * vx + fy * vy + fz * vz >= 0.0F) {
+			if (CPU_CULLING && fx * vx + fy * vy + fz * vz >= 0.0F) {
 				continue;
 			}
 			
@@ -187,7 +191,7 @@ public final class BakedMultiMesh {
 			float fy = nm.m01() * nx0 + nm.m11() * ny0 + nm.m21() * nz0;
 			float fz = nm.m02() * nx0 + nm.m12() * ny0 + nm.m22() * nz0;
 			
-			if (fx * vx + fy * vy + fz * vz >= 0.0F) {
+			if (CPU_CULLING && fx * vx + fy * vy + fz * vz >= 0.0F) {
 				continue;
 			}
 			
