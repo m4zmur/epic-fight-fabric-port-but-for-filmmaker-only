@@ -1,14 +1,16 @@
-# Epic Fight — Fabric 1.21.1 port (personal)
+# Epic Fight Fabric Port but for Filmmaker Only
 
-Personal-use Fabric port of **Epic Fight 21.17.3** for Minecraft **1.21.1**. This repo is
-the **ingredient list**: the GPLv3 Java source, the porting notes and the exact build
-steps. Clone it, build it yourself, and you get your own jar.
+Personal-use Fabric port of **Epic Fight 21.17.3** for Minecraft **1.21.1**, tuned for
+**film-making**: Flashback replays record the combat and locomotion animations, and the
+camera automation that gets in the way of a shot (auto lock-on, target outline) is gone.
+This repo is the **ingredient list**: the GPLv3 Java source, the porting notes and the
+exact build steps. Clone it, build it yourself, and you get your own jar.
 
 **All assets (textures, models, sounds, animations, native libs) are All Rights Reserved**
 by the Epic Fight Team, so they are *not* included here. Only the code is shared.
 
-- Release / progress log: [v21.17.3-mc1.21.1](https://github.com/m4zmur/epic-fight-port-fabric/releases/tag/v21.17.3-mc1.21.1)
-- Build logs and test reports: [issue #1](https://github.com/m4zmur/epic-fight-port-fabric/issues/1)
+- Release / progress log: [v21.17.3-mc1.21.1](https://github.com/m4zmur/epic-fight-fabric-port-but-for-filmmaker-only/releases/tag/v21.17.3-mc1.21.1)
+- Build logs and test reports: [issue #1](https://github.com/m4zmur/epic-fight-fabric-port-but-for-filmmaker-only/issues/1)
 
 > **No jar is attached anywhere** — the idea is that you build it yourself from this
 > source. If you just want the finished jar, DM **mura#5666** (`murawashere`) on
@@ -116,17 +118,19 @@ Epic Fight is created by Yesman and contributors: <https://github.com/Epic-Fight
 
 # Terjemahan Indonesia
 
-# Epic Fight — port Fabric 1.21.1 (pribadi)
+# Epic Fight Fabric Port but for Filmmaker Only — port Fabric 1.21.1 (pribadi)
 
 Port Fabric untuk pemakaian pribadi dari **Epic Fight 21.17.3** untuk Minecraft
-**1.21.1**. Repo ini isinya **bahan-bahannya**: source Java GPLv3, catatan porting, dan
-langkah build yang jelas. Clone, build sendiri, hasilnya jar kamu sendiri.
+**1.21.1**, dioptimalkan buat **bikin film**: replay Flashback merekam animasi combat dan
+animasi gerak, dan otomatisasi kamera yang mengganggu pengambilan gambar (auto lock-on,
+outline target) sudah dihilangkan. Repo ini isinya **bahan-bahannya**: source Java GPLv3,
+catatan porting, dan langkah build yang jelas. Clone, build sendiri, hasilnya jar kamu sendiri.
 
 **Semua aset (tekstur, model, suara, animasi, native lib) All Rights Reserved** milik
 Epic Fight Team, jadi *tidak* disertakan di sini. Yang dibagikan cuma kodenya.
 
-- Release / catatan progres: [v21.17.3-mc1.21.1](https://github.com/m4zmur/epic-fight-port-fabric/releases/tag/v21.17.3-mc1.21.1)
-- Log build dan laporan uji: [issue #1](https://github.com/m4zmur/epic-fight-port-fabric/issues/1)
+- Release / catatan progres: [v21.17.3-mc1.21.1](https://github.com/m4zmur/epic-fight-fabric-port-but-for-filmmaker-only/releases/tag/v21.17.3-mc1.21.1)
+- Log build dan laporan uji: [issue #1](https://github.com/m4zmur/epic-fight-fabric-port-but-for-filmmaker-only/issues/1)
 
 > **Jar tidak dilampirkan di mana pun** — niatnya biar kalian build sendiri dari source
 > ini. Kalau cuma mau jar siap pakai, DM **mura#5666** (`murawashere`) di Discord.

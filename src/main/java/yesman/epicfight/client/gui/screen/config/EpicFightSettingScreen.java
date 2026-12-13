@@ -1123,38 +1123,6 @@ public class EpicFightSettingScreen extends Screen {
                         15,
                         AnchoredWidget.HorizontalAnchorType.LEFT_RIGHT,
                         AnchoredWidget.VerticalAnchorType.TOP_HEIGHT,
-                        GUI_WIDGET_SETTINGS_CAMERA_AUTO_LOCK_ON,
-                        this.textBox::setMessage,
-                        this::getHoveringSettingTitle,
-                        this::setHoveringSettingTitle,
-                        EpicFightSettingScreen.this::getFocusedWidgetFromTable
-                    )
-                )
-                .addWidget(
-                    new CheckBox(
-                        minecraft.font,
-                        9,
-                        12,
-                        0,
-                        12,
-                        AnchoredWidget.HorizontalAnchorType.RIGHT_WIDTH,
-                        AnchoredWidget.VerticalAnchorType.TOP_HEIGHT,
-                        () -> ClientConfig.autoLockOn,
-                        value -> ClientConfig.autoLockOn = value,
-                        Component.translatable(GUI_WIDGET_SETTINGS_CAMERA_AUTO_LOCK_ON),
-                        false
-                    )
-                )
-                .newRow()
-                .addWidget(
-                    new SettingTitle(
-                        minecraft.font,
-                        this.widgetTable.nextX(4),
-                        125,
-                        0,
-                        15,
-                        AnchoredWidget.HorizontalAnchorType.LEFT_RIGHT,
-                        AnchoredWidget.VerticalAnchorType.TOP_HEIGHT,
                         GUI_WIDGET_SETTINGS_CAMERA_ENTITY_FOCUSING_RANGE,
                         this.textBox::setMessage,
                         this::getHoveringSettingTitle,

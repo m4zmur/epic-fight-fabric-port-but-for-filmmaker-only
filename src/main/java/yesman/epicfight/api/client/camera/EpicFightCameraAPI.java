@@ -115,10 +115,6 @@ public final class EpicFightCameraAPI {
     private double accumulatedX;
     private int quickShiftDelay;
 
-    // Auto lock-on
-    private int autoLockOnCheckDelay;
-    private int autoLockOnSuppressTicks;
-
     // Singleton
     private EpicFightCameraAPI() {
         this.minecraft = Minecraft.getInstance();
@@ -606,48 +602,6 @@ public final class EpicFightCameraAPI {
         }
 
         if (this.quickShiftDelay > 0) --this.quickShiftDelay;
-
-        this.tickAutoLockOn();
-    }
-
-    /// Stops [#tickAutoLockOn] from re-locking for a while. Called when the player releases the lock-on by hand,
-    /// so that the camera does not immediately lock again while they are still fighting.
-    public void suppressAutoLockOn(int ticks) {
-        this.autoLockOnSuppressTicks = Math.max(this.autoLockOnSuppressTicks, ticks);
-    }
-
-    /// Locks on to the target nearest to the screen center when the player attacks in third person Epic Fight mode.
-    /// Re-targeting after a kill is already handled by lock-on snapping in the target tick. Runs a cheap check every 4 ticks
-    /// and only searches for a target while the player is actually attacking.
-    private void tickAutoLockOn() {
-        if (!ClientConfig.autoLockOn || this.lockingOnTarget) {
-            return;
-        }
-
-        if (this.autoLockOnSuppressTicks > 0) {
-            --this.autoLockOnSuppressTicks;
-            return;
-        }
-
-        if (--this.autoLockOnCheckDelay > 0) {
-            return;
-        }
-
-        this.autoLockOnCheckDelay = 4;
-
-        LocalPlayer player = this.minecraft.player;
-
-        if (player == null || this.minecraft.level == null || this.minecraft.screen != null || this.minecraft.options.getCameraType() != CameraType.THIRD_PERSON_BACK || this.isLerpingFpv()) {
-            return;
-        }
-
-        LocalPlayerPatch playerpatch = EpicFightCapabilities.getEntityPatch(player, LocalPlayerPatch.class);
-
-        if (playerpatch == null || !playerpatch.isEpicFightMode() || !(playerpatch.getEntityState().attacking() || playerpatch.getEntityState().getLevel() > 0)) {
-            return;
-        }
-
-        this.setLockOn(true);
     }
 
     /// An update task that is conducted after the client tick ends, where all the player states are updated

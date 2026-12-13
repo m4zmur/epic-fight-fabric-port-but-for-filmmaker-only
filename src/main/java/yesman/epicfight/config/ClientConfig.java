@@ -63,7 +63,6 @@ public class ClientConfig {
     public static final IntValue CAMERA_VERTICAL_LOCATION = BUILDER.defineInRange("ingame.camera.vertical_location", 0, -2, 5);
     public static final IntValue CAMERA_ZOOM = BUILDER.defineInRange("ingame.camera.zoom", 3, 6, 10);
     public static final BooleanValue LOCK_ON_SNAPPING = BUILDER.define("ingame.camera.lock_on_quick_shift", () -> true);
-    public static final BooleanValue AUTO_LOCK_ON = BUILDER.define("ingame.camera.auto_lock_on", () -> true);
     // Lock-on icon & camera tuning (edit in epicfight-client.toml)
     public static final BooleanValue LOCK_ON_ICON = BUILDER.define("ingame.camera.lock_on_icon.enabled", () -> true);
     public static final IntValue LOCK_ON_ICON_STYLE = BUILDER.comment("0 = ring + circle, 1 = corner brackets").defineInRange("ingame.camera.lock_on_icon.style", 0, 0, 1);
@@ -171,7 +170,6 @@ public class ClientConfig {
     public static int cameraZoom;
     public static int entityFocusingRange;
     public static boolean lockOnSnapping;
-    public static boolean autoLockOn;
     public static boolean lockOnIcon = true;
     public static int lockOnIconStyle;
     public static float lockOnIconSize = 0.65F;
@@ -249,7 +247,6 @@ public class ClientConfig {
         holdingThreshold = HOLDING_THRESHOLD.get();
         autoPerspectiveSwithing = AUTO_PERSPECTIVE_SWITCHING.get();
         lockOnSnapping = LOCK_ON_SNAPPING.get();
-        autoLockOn = AUTO_LOCK_ON.get();
         lockOnIcon = LOCK_ON_ICON.get();
         lockOnIconStyle = LOCK_ON_ICON_STYLE.get();
         lockOnIconSize = LOCK_ON_ICON_SIZE.get().floatValue();
@@ -486,14 +483,6 @@ public class ClientConfig {
                 LOCK_ON_SNAPPING.save();
             });
             discard.add(() -> lockOnSnapping = LOCK_ON_SNAPPING.get());
-        }
-
-        if (autoLockOn != AUTO_LOCK_ON.get()) {
-            save.add(() -> {
-                AUTO_LOCK_ON.set(autoLockOn);
-                AUTO_LOCK_ON.save();
-            });
-            discard.add(() -> autoLockOn = AUTO_LOCK_ON.get());
         }
 
         if (canceledVanillaActions != CANCEL_VANILLA_ACTION.get()) {

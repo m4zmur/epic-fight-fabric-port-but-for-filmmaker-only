@@ -517,14 +517,7 @@ public class ControlEngine implements IEventBasedEngine {
     }
 
     private void toggleLockOnState() {
-        EpicFightCameraAPI cameraApi = EpicFightCameraAPI.getInstance();
-        boolean wasLockingOn = cameraApi.isLockingOnTarget();
-        cameraApi.toggleLockOn();
-
-        // Released by hand: do not let auto lock-on re-lock right away (10 seconds)
-        if (wasLockingOn && !cameraApi.isLockingOnTarget()) {
-            cameraApi.suppressAutoLockOn(200);
-        }
+        EpicFightCameraAPI.getInstance().toggleLockOn();
     }
 
     private void searchNewTargetFromLeft() {
