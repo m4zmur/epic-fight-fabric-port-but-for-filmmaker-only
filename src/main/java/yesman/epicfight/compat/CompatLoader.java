@@ -32,7 +32,7 @@ public final class CompatLoader {
                 module.onClientInit();
                 LOGGER.info("Compat dimuat: {}", entry.modId());
             } catch (ClassNotFoundException | NoClassDefFoundError e) {
-                LOGGER.warn("Mod {} terpasang, tapi modul compat-nya tidak ikut ter-build (lihat PORTING_STATUS.md)", entry.modId());
+                LOGGER.warn("Mod {} terpasang, tapi modul compat-nya tidak ikut ter-build (lihat README bagian Optional compat modules)", entry.modId());
             } catch (Throwable t) {
                 LOGGER.error("Gagal memuat compat {}", entry.modId(), t);
             }

@@ -81,7 +81,7 @@ dependencies {
         modCompileOnly "maven.modrinth:iris:${project.iris_version}"
     }
     if (compatModules.contains('playeranimator')) {
-        modCompileOnly "maven.modrinth:player-animator:${project.playeranimator_version}"
+        modCompileOnly "maven.modrinth:playeranimator:${project.playeranimator_version}"
     }
     if (compatModules.contains('skinlayers3d')) {
         // jar 3D Skin Layers ada di folder libs/ (dikompilasi terhadap versi yang sama dengan yang dipakai di game)

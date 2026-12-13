@@ -187,23 +187,23 @@ public class SkinLayer3DTransformer extends CustomizableCube {
 		
 		@Override
 		public void bakeCube(PoseStack poseStack, MeshPartDefinition partName, CustomizableCube cube, List<SingleGroupVertexBuilder> vertices, Map<MeshPartDefinition, IntList> indices, PartTransformer.IndexCounter indexCounter) {
-			CustomizableCube.Polygon[] polygons = SkinLayerAccess.polygons(cube);
+			SkinLayerAccess.PolygonData[] polygons = SkinLayerAccess.polygons(cube);
 			
-			for (CustomizableCube.Polygon polygon : polygons) {
+			for (SkinLayerAccess.PolygonData polygon : polygons) {
 				if (polygon == null) {
 					continue;
 				}
 				
-				Vector3f norm = new Vector3f(polygon.normal.x, polygon.normal.y, polygon.normal.z);
+				Vector3f norm = new Vector3f(polygon.normalX(), polygon.normalY(), polygon.normalZ());
 				norm.mul(poseStack.last().normal());
 				
-				for (CustomizableCube.Vertex vertex : polygon.vertices) {
-					Vector4f pos = new Vector4f(vertex.pos.x, vertex.pos.y, vertex.pos.z, 1.0F);
+				for (SkinLayerAccess.VertexData vertex : polygon.vertices()) {
+					Vector4f pos = new Vector4f(vertex.x(), vertex.y(), vertex.z(), 1.0F);
 					pos.mul(poseStack.last().pose());
 					vertices.add(new SingleGroupVertexBuilder()
 						.setPosition(new Vec3f(pos.x(), pos.y(), pos.z()).scale(0.0625F))
 						.setNormal(new Vec3f(norm.x(), norm.y(), norm.z()))
-						.setTextureCoordinate(new Vec2f(vertex.u, vertex.v))
+						.setTextureCoordinate(new Vec2f(vertex.u(), vertex.v()))
 						.setEffectiveJointIDs(new Vec3f(this.jointId, 0, 0))
 						.setEffectiveJointWeights(new Vec3f(1.0F, 0.0F, 0.0F))
 						.setEffectiveJointNumber(1)
@@ -228,19 +228,19 @@ public class SkinLayer3DTransformer extends CustomizableCube {
 		public void bakeCube(PoseStack poseStack, MeshPartDefinition partName, CustomizableCube cube, List<SingleGroupVertexBuilder> vertices, Map<MeshPartDefinition, IntList> indices, PartTransformer.IndexCounter indexCounter) {
 			List<AnimatedPolygon> xClipPolygons = Lists.<AnimatedPolygon>newArrayList();
 			List<AnimatedPolygon> xyClipPolygons = Lists.<AnimatedPolygon>newArrayList();
-			CustomizableCube.Polygon[] polygons = SkinLayerAccess.polygons(cube);
+			SkinLayerAccess.PolygonData[] polygons = SkinLayerAccess.polygons(cube);
 			
-			for (CustomizableCube.Polygon polygon : polygons) {
+			for (SkinLayerAccess.PolygonData polygon : polygons) {
 				if (polygon == null) {
 					continue;
 				}
 				
 				Matrix4f matrix = poseStack.last().pose();
-				ModelPart.Vertex pos0 = getTranslatedVertex(polygon.vertices[0], matrix);
-				ModelPart.Vertex pos1 = getTranslatedVertex(polygon.vertices[1], matrix);
-				ModelPart.Vertex pos2 = getTranslatedVertex(polygon.vertices[2], matrix);
-				ModelPart.Vertex pos3 = getTranslatedVertex(polygon.vertices[3], matrix);
-				Direction direction = getDirectionFromVector(polygon.normal.x, polygon.normal.y, polygon.normal.z);
+				ModelPart.Vertex pos0 = getTranslatedVertex(polygon.vertices()[0], matrix);
+				ModelPart.Vertex pos1 = getTranslatedVertex(polygon.vertices()[1], matrix);
+				ModelPart.Vertex pos2 = getTranslatedVertex(polygon.vertices()[2], matrix);
+				ModelPart.Vertex pos3 = getTranslatedVertex(polygon.vertices()[3], matrix);
+				Direction direction = getDirectionFromVector(polygon.normalX(), polygon.normalY(), polygon.normalZ());
 				
 				VertexWeight pos0Weight = getYClipWeight(pos0.pos.y());
 				VertexWeight pos1Weight = getYClipWeight(pos1.pos.y());
@@ -408,19 +408,19 @@ public class SkinLayer3DTransformer extends CustomizableCube {
 		@Override
 		public void bakeCube(PoseStack poseStack, MeshPartDefinition partName, CustomizableCube cube, List<SingleGroupVertexBuilder> vertices, Map<MeshPartDefinition, IntList> indices, PartTransformer.IndexCounter indexCounter) {
 			List<AnimatedPolygon> animatedPolygons = Lists.<AnimatedPolygon>newArrayList();
-			CustomizableCube.Polygon[] polygons = SkinLayerAccess.polygons(cube);
+			SkinLayerAccess.PolygonData[] polygons = SkinLayerAccess.polygons(cube);
 			
-			for (CustomizableCube.Polygon polygon : polygons) {
+			for (SkinLayerAccess.PolygonData polygon : polygons) {
 				if (polygon == null) {
 					continue;
 				}
 				
 				Matrix4f matrix = poseStack.last().pose();
-				ModelPart.Vertex pos0 = getTranslatedVertex(polygon.vertices[0], matrix);
-				ModelPart.Vertex pos1 = getTranslatedVertex(polygon.vertices[1], matrix);
-				ModelPart.Vertex pos2 = getTranslatedVertex(polygon.vertices[2], matrix);
-				ModelPart.Vertex pos3 = getTranslatedVertex(polygon.vertices[3], matrix);
-				Direction direction = getDirectionFromVector(polygon.normal.x, polygon.normal.y, polygon.normal.z);
+				ModelPart.Vertex pos0 = getTranslatedVertex(polygon.vertices()[0], matrix);
+				ModelPart.Vertex pos1 = getTranslatedVertex(polygon.vertices()[1], matrix);
+				ModelPart.Vertex pos2 = getTranslatedVertex(polygon.vertices()[2], matrix);
+				ModelPart.Vertex pos3 = getTranslatedVertex(polygon.vertices()[3], matrix);
+				Direction direction = getDirectionFromVector(polygon.normalX(), polygon.normalY(), polygon.normalZ());
 				
 				if (pos1.pos.y() > this.yClipCoord != pos2.pos.y() > this.yClipCoord) {
 					float distance = pos2.pos.y() - pos1.pos.y();
@@ -531,11 +531,11 @@ public class SkinLayer3DTransformer extends CustomizableCube {
 		return clipPoint;
 	}
 	
-	static ModelPart.Vertex getTranslatedVertex(CustomizableCube.Vertex original, Matrix4f matrix) {
-		Vector4f translatedPosition = new Vector4f(original.pos.x, original.pos.y, original.pos.z, 1.0F);
+	static ModelPart.Vertex getTranslatedVertex(SkinLayerAccess.VertexData original, Matrix4f matrix) {
+		Vector4f translatedPosition = new Vector4f(original.x(), original.y(), original.z(), 1.0F);
 		translatedPosition.mul(matrix);
 		
-		return new ModelPart.Vertex(translatedPosition.x(), translatedPosition.y(), translatedPosition.z(), original.u, original.v);
+		return new ModelPart.Vertex(translatedPosition.x(), translatedPosition.y(), translatedPosition.z(), original.u(), original.v());
 	}
 	
 	static class AnimatedVertex extends ModelPart.Vertex {

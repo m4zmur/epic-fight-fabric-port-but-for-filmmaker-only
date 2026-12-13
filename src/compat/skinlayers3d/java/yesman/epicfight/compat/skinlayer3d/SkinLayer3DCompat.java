@@ -29,7 +29,6 @@ import net.minecraft.world.entity.player.PlayerModelPart;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.AbstractSkullBlock;
-import yesman.epicfight.platform.fabric.shim.bus.IEventBus;
 import yesman.epicfight.api.client.event.EpicFightClientEventHooks;
 import yesman.epicfight.api.client.model.SkinnedMesh;
 import yesman.epicfight.api.utils.math.OpenMatrix4f;
@@ -56,25 +55,13 @@ public class SkinLayer3DCompat implements ICompatModule {
 	}
 
 	@Override
-	public void onModEventBus(IEventBus eventBus) {
-	}
-
-	@Override
-	public void onGameEventBus(IEventBus eventBus) {
-	}
-	
-	@Override
-	public void onModEventBusClient(IEventBus eventBus) {
-
+	public void onClientInit() {
         EpicFightClientEventHooks.Registry.MODIFY_PATCHED_ENTITY.registerEvent(event -> {
             if (event.get(EntityType.PLAYER) instanceof PPlayerRenderer playerrenderer) {
                 playerrenderer.addPatchedLayerAlways(CustomLayerFeatureRenderer.class, new EpicFight3DSkinLayerRenderer());
             }
         });
-	}
-	
-	@Override
-	public void onGameEventBusClient(IEventBus eventBus) {
+
 		ClientEntityEvents.ENTITY_UNLOAD.register((entity, level) -> {
 			SkinLayer3DMeshes skinlayerMesh = MESHES.remove(entity);
 
