@@ -30,7 +30,7 @@ public class EntityAfterimageParticle extends CustomModelParticle<SkinnedMesh> {
 	protected final Consumer<EntityAfterimageParticle> ticktask;
 	protected float alphaO;
 	
-	/// Umur bayangan putih (tick). Default 20 seperti aslinya; addon efn menurunkannya saat FPS rendah (NightfallAfterimageLimiter).
+	/// Umur bayangan putih (tick). Default 20 seperti aslinya.
 	public static volatile int whiteLifetime = 20;
 
 	public EntityAfterimageParticle(ClientLevel level, double x, double y, double z, double xd, double yd, double zd, EntitySnapshot<?> entitySnapshot, Consumer<EntityAfterimageParticle> ticktask) {

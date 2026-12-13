@@ -52,9 +52,7 @@ public class AirSlashAnimation extends AttackAnimation {
 	@Override
 	protected void spawnHitParticle(ServerLevel world, LivingEntityPatch<?> attackerpatch, Entity hit, Phase phase) {
 		super.spawnHitParticle(world, attackerpatch, hit, phase);
-		if (!"efn".equals(this.resourceLocation.getNamespace())) {
-			world.sendParticles(ParticleTypes.CRIT, hit.getX(), hit.getY(), hit.getZ(), 15, 0.0D, 0.0D, 0.0D, 1.0D);
-		}
+		world.sendParticles(ParticleTypes.CRIT, hit.getX(), hit.getY(), hit.getZ(), 15, 0.0D, 0.0D, 0.0D, 1.0D);
 	}
 	
 	@Override

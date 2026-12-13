@@ -14,6 +14,9 @@ run-data/
 # ---- Built artifacts (share via GitHub Releases, not the repo) ----
 dist/*.jar
 
+# ---- Local backups (e.g. the removed Nightfall add-on) ----
+local-backup/
+
 # ---- All Rights Reserved assets (local only, never published) ----
 # Epic Fight / Nightfall textures, models, sounds, animations, shaders and
 # native libraries are ARR. They stay on disk so a personal build still works.

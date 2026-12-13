@@ -100,19 +100,14 @@ public class EpicFightFabric implements ModInitializer {
         EntityPairingPacketType.ENUM_MANAGER.loadEnum();
 
         AnimationManager.addNoWarningModId(EpicFight.EPICSKINS_MODID);
-        // The Nightfall asset pack keeps extra hit-reaction clips (biped/yamato/biped_hit*) that this port does not
-        // register; without this every one of them is reported as a "missing constructor" datapack animation.
-        AnimationManager.addNoWarningModId("efn");
         AnimationRegistryEvent animationRegistryEvent = new AnimationRegistryEvent();
         Animations.registerAnimations(animationRegistryEvent);
         EpicSkinsAnimations.registerAnimations(animationRegistryEvent);
-        yesman.epicfight.nightfall.NightfallMod.registerAnimations(animationRegistryEvent);
         FabricLoader.getInstance().getEntrypoints("epicfight:animations", AnimationRegistryListener.class).forEach(listener -> listener.onRegisterAnimations(animationRegistryEvent));
         animationRegistryEvent.getBuilders().stream().sorted(Comparator.comparing(AnimationManager.AnimationBuilder::namespace)).forEach(builder -> builder.task().accept(builder));
 
         // --- registry events: vanilla registries in vanilla order (blocks before items, ...), then Epic Fight's own ---
         List<DeferredRegister<?>> registers = new ArrayList<>(EpicFightRegistries.DEFERRED_REGISTRIES);
-        registers.addAll(yesman.epicfight.nightfall.NightfallRegistries.ALL);
         // keySet() berasal dari HashMap (urutan acak); iterasi registry mengikuti id = urutan pendaftaran vanilla (BLOCK sebelum BLOCK_ENTITY_TYPE dst.)
         List<ResourceLocation> vanillaOrder = new ArrayList<>();
         for (net.minecraft.core.Registry<?> vanillaRegistry : BuiltInRegistries.REGISTRY) {
@@ -156,7 +151,6 @@ public class EpicFightFabric implements ModInitializer {
         EpicFightMobEffects.addOffhandModifier();
         EpicFightExtensibleEnums.initExtensibleEnums();
         EpicFightEventHooks.Registry.SKILLBOOK_LOOT_TABLE.registerEvent(EpicFightLootTables::createSkillLootTable);
-        yesman.epicfight.nightfall.NightfallMod.init();
         EpicFightExtensions.register(EpicFight.MODID, new EpicFightExtensions(EpicFightCreativeTabs.ITEMS));
 
         EpicFightNetworkManager.register();

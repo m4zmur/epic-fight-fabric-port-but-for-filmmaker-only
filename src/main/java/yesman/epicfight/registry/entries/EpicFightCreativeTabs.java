@@ -31,9 +31,6 @@ public final class EpicFightCreativeTabs {
 					
 					output.accept(item.get());
 				});
-				
-				// Item addon Nightfall (namespace efn)
-				yesman.epicfight.nightfall.NightfallRegistries.ITEMS.getEntries().forEach(item -> output.accept(item.get()));
 			})
 			.build()
 		);

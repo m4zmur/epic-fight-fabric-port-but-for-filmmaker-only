@@ -99,7 +99,6 @@ public class EpicFightFabricClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         EpicFightClient.initialize(new FabricClientModPlatform());
-        yesman.epicfight.nightfall.client.NightfallClient.init();
 
         // Model tambahan per konteks tampilan untuk senjata (pengganti neoforge:separate_transforms)
         net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin.register(pluginContext ->

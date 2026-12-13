@@ -33,8 +33,9 @@ Fabric port based on the community 1.21.1 port `remmaou/EpicFight`
 - Optional: Mod Menu for the in-game config screen
 - Build output: `build/libs/epicfight-fabric-21.17.3-fabric.1.jar`
 - Client startup, world load and **dedicated server** boot verified locally; see issue #1
-- Includes the Nightfall add-on: Crimson Moon scythe, Shadow, Yamato, skills,
-  animations, particles and 3D weapon meshes
+- **Pure Epic Fight build.** The Nightfall add-on (Crimson Moon scythe, Shadow, Yamato,
+  its skills, animations, particles and 3D meshes) has been removed entirely, so the
+  creative tab, skill book and recipes only contain Epic Fight content
 
 ### Build
 
@@ -83,19 +84,15 @@ person — then press F5 inside the replay.
   by default. Re-enable it with **Hide In-Game HUD** in the Epic Fight settings screen (UI tab)
   or `ingame.ui.hide_ingame_hud=false` in `config/epicfight-client.toml`. The HUD editor still
   previews every element, so positions stay editable.
-- Nightfall item icons (Crimson Moon, Shadow, Yamato) sit centred in their creative-tab and
-  inventory slots again. Fabric's builtin item renderer runs *after* vanilla applies the item
-  display transform and the `(-0.5, -0.5, -0.5)` centring translate, so the sprite quad has to
-  be `0..1`; drawing `-0.5..0.5` shifted every icon half a slot left and half a slot down, over
-  the slot borders. The blade geometry also no longer loses triangles while moving, and the
-  swing trail is a slim blue arc instead of a giant purple wedge.
+- The creative tab lists Epic Fight items and skills only. The Nightfall add-on is gone from
+  the build (registrations, client renderers, datapack files and `assets/efn`), so no extra
+  weapons, skill books, particles or sounds sit next to the vanilla set.
 
 ### Notes
 
 - The upstream port had never been compiled by its author; the first build here
   needed two compile fixes (Nightfall data-key registry name, missing `LOCKON_ROTATE`
-  entity state) plus one runtime fix (three animation builders sharing the `efn`
-  namespace). See the commit history for the exact patches.
+  entity state). See the commit history for the exact patches.
 - **Dedicated servers are supported.** The platform layer is Fabric-native: packets are
   registered and sent with `PayloadTypeRegistry` + `ServerPlayNetworking`/`ClientPlayNetworking`,
   clientbound handlers live in client-only classes, and client events are dispatched through
@@ -164,8 +161,9 @@ diperbaiki dan diverifikasi secara lokal di repo ini.
 - Opsional: Mod Menu untuk layar config di dalam game
 - Hasil build: `build/libs/epicfight-fabric-21.17.3-fabric.1.jar`
 - Startup client, load dunia, dan boot **dedicated server** sudah diverifikasi lokal; lihat issue #1
-- Termasuk add-on Nightfall: sabit Crimson Moon, Shadow, Yamato, skill, animasi,
-  partikel, dan mesh senjata 3D
+- **Build Epic Fight murni.** Add-on Nightfall (sabit Crimson Moon, Shadow, Yamato, skill,
+  animasi, partikel, dan mesh 3D-nya) dihapus seluruhnya, jadi creative tab, skill book, dan
+  recipe hanya berisi konten Epic Fight
 
 ### Build
 
@@ -213,19 +211,15 @@ first person — lalu tekan F5 di dalam replay.
   secara default. Nyalakan lagi lewat **Hide In-Game HUD** di layar setting Epic Fight (tab UI)
   atau `ingame.ui.hide_ingame_hud=false` di `config/epicfight-client.toml`. Editor posisi HUD tetap
   menampilkan semua elemen, jadi posisinya masih bisa diatur.
-- Ikon item Nightfall (Crimson Moon, Shadow, Yamato) kembali pas di tengah slot creative tab dan
-  inventori. Renderer item builtin dari Fabric berjalan *setelah* vanilla menerapkan transform
-  display item dan translate pemusatan `(-0.5, -0.5, -0.5)`, jadi quad sprite harus `0..1`;
-  kalau digambar `-0.5..0.5`, semua ikon bergeser setengah slot ke kiri dan setengah slot ke
-  bawah sampai menimpa garis slot. Geometri bilah juga tidak lagi kehilangan segitiga saat
-  pemain bergerak, dan trail ayunan sekarang berupa busur biru tipis, bukan baji ungu raksasa.
+- Creative tab hanya berisi item dan skill Epic Fight. Add-on Nightfall sudah hilang dari
+  build (registrasi, renderer client, file datapack, dan `assets/efn`), jadi tidak ada senjata,
+  skill book, partikel, atau suara tambahan yang nyempil di sebelah set vanilla.
 
 ### Catatan
 
 - Port upstream belum pernah dikompilasi oleh pembuatnya; build pertama di sini butuh
   dua perbaikan kompilasi (nama registry data-key Nightfall, `LOCKON_ROTATE` entity state
-  yang hilang) plus satu perbaikan runtime (tiga animation builder memakai namespace `efn`
-  yang sama). Patch detailnya ada di riwayat commit.
+  yang hilang). Patch detailnya ada di riwayat commit.
 - **Dedicated server didukung.** Lapisan platform sudah Fabric-native: paket didaftarkan dan
   dikirim lewat `PayloadTypeRegistry` + `ServerPlayNetworking`/`ClientPlayNetworking`, handler
   clientbound ada di kelas client-only, dan event client dikirim lewat event hook bertipe milik
