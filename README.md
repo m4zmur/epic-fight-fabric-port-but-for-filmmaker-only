@@ -83,9 +83,12 @@ person — then press F5 inside the replay.
   by default. Re-enable it with **Hide In-Game HUD** in the Epic Fight settings screen (UI tab)
   or `ingame.ui.hide_ingame_hud=false` in `config/epicfight-client.toml`. The HUD editor still
   previews every element, so positions stay editable.
-- Yamato (`yamato_dmc`, `yamato_dmc4`) inventory icons draw at the correct size and position
-  again, the blade geometry no longer loses triangles while moving, and the swing trail is a
-  slim blue arc instead of a giant purple wedge.
+- Nightfall item icons (Crimson Moon, Shadow, Yamato) sit centred in their creative-tab and
+  inventory slots again. Fabric's builtin item renderer runs *after* vanilla applies the item
+  display transform and the `(-0.5, -0.5, -0.5)` centring translate, so the sprite quad has to
+  be `0..1`; drawing `-0.5..0.5` shifted every icon half a slot left and half a slot down, over
+  the slot borders. The blade geometry also no longer loses triangles while moving, and the
+  swing trail is a slim blue arc instead of a giant purple wedge.
 
 ### Notes
 
@@ -210,9 +213,12 @@ first person — lalu tekan F5 di dalam replay.
   secara default. Nyalakan lagi lewat **Hide In-Game HUD** di layar setting Epic Fight (tab UI)
   atau `ingame.ui.hide_ingame_hud=false` di `config/epicfight-client.toml`. Editor posisi HUD tetap
   menampilkan semua elemen, jadi posisinya masih bisa diatur.
-- Ikon inventori Yamato (`yamato_dmc`, `yamato_dmc4`) kembali tampil dengan ukuran dan posisi yang
-  benar, geometri bilah tidak lagi kehilangan segitiga saat pemain bergerak, dan trail ayunan
-  sekarang berupa busur biru tipis, bukan baji ungu raksasa.
+- Ikon item Nightfall (Crimson Moon, Shadow, Yamato) kembali pas di tengah slot creative tab dan
+  inventori. Renderer item builtin dari Fabric berjalan *setelah* vanilla menerapkan transform
+  display item dan translate pemusatan `(-0.5, -0.5, -0.5)`, jadi quad sprite harus `0..1`;
+  kalau digambar `-0.5..0.5`, semua ikon bergeser setengah slot ke kiri dan setengah slot ke
+  bawah sampai menimpa garis slot. Geometri bilah juga tidak lagi kehilangan segitiga saat
+  pemain bergerak, dan trail ayunan sekarang berupa busur biru tipis, bukan baji ungu raksasa.
 
 ### Catatan
 
