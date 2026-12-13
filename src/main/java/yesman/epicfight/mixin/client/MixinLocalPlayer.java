@@ -13,6 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import yesman.epicfight.api.client.camera.EpicFightCameraAPI;
 import yesman.epicfight.client.events.engine.ControlEngine;
 import yesman.epicfight.client.world.capabilites.entitypatch.player.LocalPlayerPatch;
+import yesman.epicfight.compat.flashback.FlashbackCompat;
 import yesman.epicfight.network.EpicFightNetworkManager;
 import yesman.epicfight.network.client.CPUpdatePlayerInput;
 import yesman.epicfight.world.capabilities.EpicFightCapabilities;
@@ -30,11 +31,18 @@ public abstract class MixinLocalPlayer extends AbstractClientPlayer {
 		LocalPlayerPatch localPlayerPatch = EpicFightCapabilities.getEntityPatch(epicfight$entity, LocalPlayerPatch.class);
 		
 		if (localPlayerPatch != null) {
-			localPlayerPatch.dx = epicfight$entity.xxa;
-			localPlayerPatch.dz = epicfight$entity.zza;
+			// In a Flashback replay the local player is the recorded entity and its keyboard input is empty.
+			// Keep the input values that the echoed SPUpdatePlayerInput packets placed on the patch instead.
+			if (!FlashbackCompat.isInReplay()) {
+				localPlayerPatch.dx = epicfight$entity.xxa;
+				localPlayerPatch.dz = epicfight$entity.zza;
+
+				// While a replay is being recorded, ask the server to echo the input back so the recorded player
+				// keeps its WALK/RUN/SNEAK living motion when the replay is played.
+				EpicFightNetworkManager.sendToServer(new CPUpdatePlayerInput(epicfight$entity.getId(), epicfight$entity.zza, epicfight$entity.xxa,
+					epicfight$entity.isSprinting(), epicfight$entity.isCrouching(), FlashbackCompat.isRecording()));
+			}
 		}
-		
-		EpicFightNetworkManager.sendToServer(new CPUpdatePlayerInput(epicfight$entity.getId(), epicfight$entity.xxa, epicfight$entity.zza));
 	}
 
     @Inject(method = "drop", at = @At("HEAD"), cancellable = true)

@@ -100,6 +100,9 @@ public class EpicFightFabric implements ModInitializer {
         EntityPairingPacketType.ENUM_MANAGER.loadEnum();
 
         AnimationManager.addNoWarningModId(EpicFight.EPICSKINS_MODID);
+        // The Nightfall asset pack keeps extra hit-reaction clips (biped/yamato/biped_hit*) that this port does not
+        // register; without this every one of them is reported as a "missing constructor" datapack animation.
+        AnimationManager.addNoWarningModId("efn");
         AnimationRegistryEvent animationRegistryEvent = new AnimationRegistryEvent();
         Animations.registerAnimations(animationRegistryEvent);
         EpicSkinsAnimations.registerAnimations(animationRegistryEvent);

@@ -151,7 +151,16 @@ public interface EpicFightServerBoundPayloadHandler {
 		EpicFightCapabilities.getUnparameterizedEntityPatch(player, ServerPlayerPatch.class).ifPresent(playerpatch -> {
 			playerpatch.dx = data.strafe();
 			playerpatch.dz = data.forward();
-			EpicFightNetworkManager.sendToAllPlayerTrackingThisEntity(new SPUpdatePlayerInput(data.entityId(), data.forward(), data.strafe()), playerpatch.getOriginal());
+			
+			SPUpdatePlayerInput payload = new SPUpdatePlayerInput(data.entityId(), data.forward(), data.strafe(), data.sprinting(), data.crouching());
+			
+			if (data.responseToSender()) {
+				// Flashback is recording: the sender needs its own input back, otherwise the recorded
+				// player has no living motion in the replay.
+				EpicFightNetworkManager.sendToAllPlayerTrackingThisEntityWithSelf(payload, playerpatch.getOriginal());
+			} else {
+				EpicFightNetworkManager.sendToAllPlayerTrackingThisEntity(payload, playerpatch.getOriginal());
+			}
 		});
 	}
 	

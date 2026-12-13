@@ -27,6 +27,7 @@ import yesman.epicfight.api.utils.LevelUtil;
 import yesman.epicfight.client.ClientEngine;
 import yesman.epicfight.client.events.engine.ControlEngine;
 import yesman.epicfight.client.world.capabilites.entitypatch.player.AbstractClientPlayerPatch;
+import yesman.epicfight.compat.flashback.FlashbackCompat;
 import yesman.epicfight.network.common.AbstractAnimatorControl;
 import yesman.epicfight.network.common.BiDirectionalAnimationVariable;
 import yesman.epicfight.network.common.BiDirectionalSyncAnimationPositionPacket;
@@ -372,9 +373,20 @@ public interface EpicFightClientBoundPayloadHandler {
 	}
 	
 	static void handleUpdatePlayerInput(final SPUpdatePlayerInput data, final LocalPlayer player) {
-		EpicFightCapabilities.getUnparameterizedEntityPatch(player.level().getEntity(data.entityId()), PlayerPatch.class).ifPresent(playerpatch -> {
+		Entity entity = player.level().getEntity(data.entityId());
+
+		// The local player predicts its own movement input in MixinLocalPlayer, so the echo is redundant in normal
+		// play. In a Flashback replay the local player *is* the recorded entity and its keyboard input is empty,
+		// so the echoed values are the only source of movement input for the replay animations.
+		if (entity == null || (entity == player && !FlashbackCompat.isInReplay())) {
+			return;
+		}
+
+		EpicFightCapabilities.getUnparameterizedEntityPatch(entity, PlayerPatch.class).ifPresent(playerpatch -> {
 			playerpatch.dx = data.strafe();
 			playerpatch.dz = data.forward();
+			playerpatch.inputSprinting = data.sprinting();
+			playerpatch.inputCrouching = data.crouching();
 		});
 	}
 	

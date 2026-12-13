@@ -86,6 +86,12 @@ public abstract class PlayerPatch<T extends Player> extends LivingEntityPatch<T>
 	public double dx;
 	public double dz;
 	
+	// Client input snapshot relayed by SPUpdatePlayerInput. Replays (e.g. Flashback) rebuild remote players
+	// from clientbound packets only, and entity metadata such as the sprint flag is not part of final recordings,
+	// so this keeps RUN/SNEAK living motions correct for the recorded player as well.
+	public boolean inputSprinting;
+	public boolean inputCrouching;
+	
 	public PlayerPatch(T entity) {
 		super(entity);
 

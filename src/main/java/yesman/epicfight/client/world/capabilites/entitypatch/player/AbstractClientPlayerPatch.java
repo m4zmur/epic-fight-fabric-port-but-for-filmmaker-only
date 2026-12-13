@@ -36,8 +36,10 @@ import yesman.epicfight.api.utils.math.OpenMatrix4f;
 import yesman.epicfight.api.utils.math.Vec3f;
 import yesman.epicfight.api.utils.side.ClientOnly;
 import yesman.epicfight.client.online.EpicSkins;
+import yesman.epicfight.compat.flashback.FlashbackCompat;
 import yesman.epicfight.config.ClientConfig;
 import yesman.epicfight.gameasset.Animations;
+import yesman.epicfight.main.EpicFightMod;
 import yesman.epicfight.network.EntityPairingPacketTypes;
 import yesman.epicfight.network.server.SPEntityPairingPacket;
 import yesman.epicfight.registry.entries.EpicFightParticles;
@@ -70,6 +72,8 @@ public class AbstractClientPlayerPatch<T extends AbstractClientPlayer> extends P
 
     @Override
     public void updateMotion(boolean considerInaction) {
+        LivingMotion previousLivingMotion = this.currentLivingMotion;
+
         if (this.original.getHealth() <= 0.0F) {
             currentLivingMotion = LivingMotions.DEATH;
         } else if (!this.state.updateLivingMotion() && considerInaction) {
@@ -96,9 +100,9 @@ public class AbstractClientPlayerPatch<T extends AbstractClientPlayer> extends P
                 else if (original.getY() - this.yo < -0.4F || this.isAirborneState())
                     currentLivingMotion = LivingMotions.FALL;
                 else if (this.isMoving()) {
-                    if (original.isCrouching())
+                    if (original.isCrouching() || this.inputCrouching)
                         currentLivingMotion = LivingMotions.SNEAK;
-                    else if (original.isSprinting())
+                    else if (original.isSprinting() || this.inputSprinting)
                         currentLivingMotion = LivingMotions.RUN;
                     else
                         currentLivingMotion = LivingMotions.WALK;
@@ -108,7 +112,7 @@ public class AbstractClientPlayerPatch<T extends AbstractClientPlayer> extends P
                 } else {
                     animator.baseLayer.animationPlayer.setReversed(false);
 
-                    if (original.isCrouching())
+                    if (original.isCrouching() || this.inputCrouching)
                         currentLivingMotion = LivingMotions.KNEEL;
                     else
                         currentLivingMotion = LivingMotions.IDLE;
@@ -125,6 +129,13 @@ public class AbstractClientPlayerPatch<T extends AbstractClientPlayer> extends P
         EpicFightClientEventHooks.Entity.MODIFY_PLAYER_LIVING_MOTION_BASE.postWithListener(baseLayerEvent, this.getEventListener());
 
         this.currentLivingMotion = baseLayerEvent.getMotion();
+
+        // Flashback replays rebuild the recorded player as a plain remote entity whose metadata (sprint/crouch)
+        // is only snapshotted at recording start. Logging the resolved motion makes "my character slides" reports
+        // easy to diagnose, and stays silent outside replays.
+        if (previousLivingMotion != this.currentLivingMotion && FlashbackCompat.isInReplay()) {
+            EpicFightMod.LOGGER.info("Replay player {} living motion: {} -> {}", this.original.getId(), previousLivingMotion, this.currentLivingMotion);
+        }
 
         if (!this.state.updateLivingMotion() && considerInaction) {
             this.currentCompositeMotion = LivingMotions.NONE;

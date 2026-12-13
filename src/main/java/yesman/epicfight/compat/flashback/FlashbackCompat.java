@@ -24,15 +24,17 @@ public final class FlashbackCompat {
     public static final String MOD_ID = "flashback";
 
     private static volatile boolean reflectionResolved = false;
+    private static volatile Boolean modLoaded = null;
     private static volatile Field recorderField = null;
     private static volatile Method readyToWriteMethod = null;
+    private static volatile Method isInReplayMethod = null;
     private static volatile boolean recording = false;
 
     private FlashbackCompat() {}
 
     /// True when Flashback is loaded and actively writing a recording.
     public static boolean isRecording() {
-        if (!FabricLoader.getInstance().isModLoaded(MOD_ID)) {
+        if (!isModLoaded()) {
             return false;
         }
 
@@ -74,18 +76,45 @@ public final class FlashbackCompat {
         return isRecording;
     }
 
+    /// True when Flashback is playing a recorded replay.
+    public static boolean isInReplay() {
+        if (!isModLoaded()) {
+            return false;
+        }
+
+        try {
+            if (!reflectionResolved) {
+                resolveReflection();
+            }
+
+            return isInReplayMethod != null && (Boolean) isInReplayMethod.invoke(null);
+        } catch (Throwable ignored) {
+            return false;
+        }
+    }
+
+    private static boolean isModLoaded() {
+        if (modLoaded == null) {
+            modLoaded = FabricLoader.getInstance().isModLoaded(MOD_ID);
+        }
+
+        return modLoaded;
+    }
+
     private static void resolveReflection() {
         reflectionResolved = true;
 
         try {
             Class<?> flashback = Class.forName("com.moulberry.flashback.Flashback");
             recorderField = flashback.getField("RECORDER");
+            isInReplayMethod = flashback.getMethod("isInReplay");
             Class<?> recorderClass = Class.forName("com.moulberry.flashback.record.Recorder");
             readyToWriteMethod = recorderClass.getMethod("readyToWrite");
             EpicFightMod.LOGGER.info("Flashback detected; replay-friendly animation echo is available.");
         } catch (Throwable ignored) {
             recorderField = null;
             readyToWriteMethod = null;
+            isInReplayMethod = null;
         }
     }
 }

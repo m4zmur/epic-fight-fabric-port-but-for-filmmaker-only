@@ -61,12 +61,19 @@ Optional compat modules: `gradlew.bat build -Pcompat=iris,playeranimator,firstpe
 ### Flashback replays
 
 1. Put **Flashback** (Fabric, 1.21.x) next to the Epic Fight jar.
-2. Start a recording, fight with weapons/skills, then stop it and open the replay.
-3. Attacks, skills and dodges should look the same as they did live.
+2. Start a recording, walk/sprint/sneak, fight with weapons and skills, then stop it and open
+   the replay.
+3. Attacks, skills, dodges **and locomotion** (walk/run/sneak) should look the same as they
+   did live.
 
-While a recording is active Epic Fight keeps client-side prediction and echoes the
-resulting animation packets back to the recording client, so the replay file contains the
-same animation stream a live client receives.
+While a recording is active Epic Fight keeps client-side prediction and echoes the resulting
+animation and movement-input packets back to the recording client, so the replay file contains
+the same stream a live client receives. Flashback only records clientbound packets and never
+gives the recording client its own tracking updates, hence the echo.
+
+For third-person replay shots, set `advanced.disableThirdPersonCancel` to `true` in
+`config/flashback/flashback.json` — Flashback otherwise forces the replay camera back to first
+person — then press F5 inside the replay.
 
 ### Notes
 
@@ -170,12 +177,18 @@ Modul kompat opsional: `gradlew.bat build -Pcompat=iris,playeranimator,firstpers
 ### Replay Flashback
 
 1. Taruh **Flashback** (Fabric, 1.21.x) di samping jar Epic Fight.
-2. Mulai rekam, bertarung pakai senjata/skill, lalu stop dan buka replay-nya.
-3. Serangan, skill, dan dodge harus tampil sama seperti saat dimainkan langsung.
+2. Mulai rekam, jalan/lari/jongkok, bertarung pakai senjata/skill, lalu stop dan buka replay-nya.
+3. Serangan, skill, dodge, **dan animasi gerak** (jalan/lari/jongkok) harus tampil sama seperti
+   saat dimainkan langsung.
 
-Selama merekam, Epic Fight tetap memakai prediksi di sisi client dan menggemakan paket
-animasi hasilnya kembali ke client yang merekam, jadi file replay berisi stream animasi yang
-sama dengan yang diterima client saat bermain.
+Selama merekam, Epic Fight tetap memakai prediksi di sisi client dan menggemakan paket animasi
+serta paket input gerak kembali ke client yang merekam, jadi file replay berisi stream yang sama
+dengan yang diterima client saat bermain. Flashback hanya merekam paket clientbound dan tidak
+pernah mengirim update tracking ke client yang merekam, karena itu perlu digemakan.
+
+Untuk shot replay sudut ketiga (third person), set `advanced.disableThirdPersonCancel` ke `true`
+di `config/flashback/flashback.json` — kalau tidak, Flashback memaksa kamera replay kembali ke
+first person — lalu tekan F5 di dalam replay.
 
 ### Catatan
 

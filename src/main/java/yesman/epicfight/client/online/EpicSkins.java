@@ -34,12 +34,16 @@ public record EpicSkins(Supplier<ResourceLocation> capeTexture, float r, float g
 	public static void initEpicSkins(AbstractClientPlayerPatch<?> playerpatch) {
 		if (EpicFightServerConnectionHelper.supported() && ClientConfig.enableCosmetics) {
 			EpicFightServerConnectionHelper.getPlayerSkinInfo(EpicFightSharedConstants.webServerDomain(), playerpatch.getOriginal().getUUID().toString().replace("-", ""), (response, exception) -> {
+				// The web server only serves cosmetics, so being offline (or having it blocked) must never look
+				// like a mod failure. Log once per join at warn level and skip the cosmetic setup.
 				if (exception != null) {
-					EpicFightMod.LOGGER.error("Failed at connecting Epic Fight web server: " + exception.getMessage());
+					EpicFightMod.LOGGER.warn("Skipping Epic Fight cosmetics, could not reach the web server: " + exception.getMessage());
+					return;
 				}
 				
-				if (response.statusCode() != 200) {
-					EpicFightMod.LOGGER.error("Failed at connecting Epic Fight web server: " + response.body());
+				if (response == null || response.statusCode() != 200) {
+					EpicFightMod.LOGGER.warn("Skipping Epic Fight cosmetics, the web server answered with {}", response == null ? "no response" : response.statusCode());
+					return;
 				}
 				
 				Map<Slot, Cape> cosmetics = Maps.newHashMap();
