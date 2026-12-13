@@ -38,6 +38,7 @@ import yesman.epicfight.api.client.input.InputManager;
 import yesman.epicfight.api.client.input.action.EpicFightInputAction;
 import yesman.epicfight.api.client.input.action.MinecraftInputAction;
 import yesman.epicfight.api.utils.math.MathUtils;
+import yesman.epicfight.compat.flashback.FlashbackCompat;
 import yesman.epicfight.api.utils.math.OpenMatrix4f;
 import yesman.epicfight.api.utils.math.Vec3f;
 import yesman.epicfight.client.events.engine.RenderEngine;
@@ -512,6 +513,11 @@ public final class EpicFightCameraAPI {
     public boolean shouldHighlightTarget(@NotNull Entity entity) {
         // Checks the giant rule for target entity outline: config option, in-game state, and focusing entity
         if (!ClientConfig.enableTargetEntityGuide || this.minecraft.player == null || !entity.is(this.focusingEntity)) return false;
+
+        // Flashback replays drive a free camera that constantly points at entities, which would keep the
+        // target guide (a red "you can attack this" outline) lit up on whoever is being filmed. Suppress it
+        // during playback so recorded footage stays clean; live play and recording are unaffected.
+        if (FlashbackCompat.isInReplay()) return false;
 
         /// When the outline is disabled by [EntityPatch#isOutlineVisible]
         if (!EpicFightCapabilities.getUnparameterizedEntityPatch(entity, EntityPatch.class).map(entitypatch -> entitypatch.isOutlineVisible(this.minecraft.player)).orElse(false)) {
