@@ -14,6 +14,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.GameRules;
 import yesman.epicfight.network.ManagedCustomPacketPayload;
 import yesman.epicfight.api.animation.AnimationManager;
+import yesman.epicfight.api.animation.types.AttackAnimation;
 import yesman.epicfight.api.client.animation.ClientAnimator;
 import yesman.epicfight.api.data.reloader.ItemCapabilityReloadListener;
 import yesman.epicfight.api.data.reloader.MobPatchReloadListener;
@@ -27,6 +28,7 @@ import yesman.epicfight.api.utils.LevelUtil;
 import yesman.epicfight.client.ClientEngine;
 import yesman.epicfight.client.events.engine.ControlEngine;
 import yesman.epicfight.client.world.capabilites.entitypatch.player.AbstractClientPlayerPatch;
+import yesman.epicfight.compat.flashback.FlashbackActorsCompat;
 import yesman.epicfight.compat.flashback.FlashbackCompat;
 import yesman.epicfight.network.common.AbstractAnimatorControl;
 import yesman.epicfight.network.common.BiDirectionalAnimationVariable;
@@ -148,6 +150,14 @@ public interface EpicFightClientBoundPayloadHandler {
 	static void handleAnimatorControl(final SPAnimatorControl data, final LocalPlayer player) {
 		EpicFightCapabilities.getUnparameterizedEntityPatch(player.level().getEntity(data.entityId()), LivingEntityPatch.class).ifPresent(entitypatch -> {
 			data.animationVariables().forEach(animationVariable -> handleAnimationVariablePacket(animationVariable, player));
+			
+			if ((data.action() == AbstractAnimatorControl.Action.PLAY || data.action() == AbstractAnimatorControl.Action.PLAY_INSTANTLY)
+				&& data.animation().get() instanceof AttackAnimation) {
+				// Epic Fight cancels vanilla swings, so Flashback Actors' LivingEntity#swing hook never
+				// fires. The server echo is the reliable moment to record the swing for actor takes,
+				// including takes that replay an existing recording.
+				FlashbackActorsCompat.recordSwingFromClient(entitypatch.getOriginal().getUUID());
+			}
 			
 			if (data.action() == AbstractAnimatorControl.Action.PLAY_CLIENT && data.layer() != AbstractAnimatorControl.Layer.ANIMATION && data.priority() != AbstractAnimatorControl.Priority.ANIMATION) {
 				entitypatch.getClientAnimator().playAnimationAt(data.animation(), data.transitionTimeModifier(), data.layer(), data.priority());

@@ -86,8 +86,9 @@ Flashback Actors takes are supported on a best-effort basis:
   though clones never receive the live movement-input packets.
 - Epic Fight attack animations are forwarded to the take recorder as swing events, because
   Epic Fight cancels the vanilla swing. Enable **Actor combat** in the Flashback Actors settings
-  when the take should also register hits/damage; with combat off the swing is still recorded,
-  but targets are not damaged.
+  when a live take should also register hits/damage; with combat off the swing is still recorded,
+  but targets are not damaged. A take replayed from an existing recording captures the swing only,
+  since replay playback does not re-simulate damage.
 - The clone replays a vanilla arm swing, not the exact Epic Fight weapon animation; Flashback
   Actors has no public hook for custom attack animations yet.
 - Skill-data packets such as `epicfight:sheath` no longer throw when a replay restores a key
@@ -228,8 +229,9 @@ Take di Flashback Actors didukung secara best-effort:
   walaupun clone tidak pernah menerima paket input gerak secara live.
 - Animasi serangan Epic Fight diteruskan ke perekam take sebagai event swing, karena Epic Fight
   membatalkan swing vanilla. Nyalakan **Actor combat** di setting Flashback Actors kalau take
-  juga perlu mencatat hit/damage; kalau combat mati, swing tetap terekam tetapi target tidak
-  menerima damage.
+  live juga perlu mencatat hit/damage; kalau combat mati, swing tetap terekam tetapi target tidak
+  menerima damage. Take yang diputar ulang dari rekaman lama hanya menangkap swing-nya, karena
+  playback replay tidak menyimulasikan damage.
 - Clone memutar swing tangan vanilla, bukan animasi senjata Epic Fight yang persis sama;
   Flashback Actors belum menyediakan hook publik untuk animasi serangan custom.
 - Paket skill-data seperti `epicfight:sheath` tidak lagi melempar error saat replay memulihkan

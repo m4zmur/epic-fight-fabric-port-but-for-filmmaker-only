@@ -1,6 +1,7 @@
 package yesman.epicfight.compat.flashback;
 
 import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
@@ -31,6 +32,7 @@ public final class FlashbackActorsCompat {
     private static volatile boolean combatWarningLogged = false;
 
     private static Field recorderField;
+    private static Field viewerField;
     private static Method isRecordingMethod;
     private static Method isPerformerMethod;
     private static Method captureSwingMethod;
@@ -69,6 +71,38 @@ public final class FlashbackActorsCompat {
         }
     }
 
+    /// Called from the client when a synchronized Epic Fight attack animation starts on the take viewer.
+    /// The recording client sees the server echo, which is also present when a take replays an existing
+    /// recording (there is no serverbound attack in that case). The take recorder itself lives on the
+    /// server thread, so the capture is queued there.
+    public static void recordSwingFromClient(UUID attackerId) {
+        if (!isTakeRecording()) {
+            return;
+        }
+
+        try {
+            Object recorder = recorderField.get(null);
+
+            if (recorder == null) {
+                return;
+            }
+
+            Object viewerObject = viewerField.get(recorder);
+
+            if (!(viewerObject instanceof ServerPlayer viewer) || !viewer.getUUID().equals(attackerId)) {
+                return;
+            }
+
+            MinecraftServer server = viewer.server;
+
+            if (server != null) {
+                server.execute(() -> recordSwing(viewer));
+            }
+        } catch (Throwable ignored) {
+            // Take recording is best-effort; never disturb the animation.
+        }
+    }
+
     /// Called when Epic Fight resolves an attack against an entity. Records the target so the actor clone
     /// repeats the punch towards the same entity during playback (when actor combat is enabled).
     public static void recordAttack(Player player, Entity target) {
@@ -81,7 +115,6 @@ public final class FlashbackActorsCompat {
                 onAttackMethod.invoke(null, target.getUUID(), serverPlayer);
             }
 
-            captureSwingMethod.invoke(null, serverPlayer, InteractionHand.MAIN_HAND, null, -1);
             warnIfCombatDisabled();
         } catch (Throwable ignored) {
             // Flashback Actors internals changed; never break the attack itself.
@@ -141,6 +174,8 @@ public final class FlashbackActorsCompat {
             Class<?> fbSettings = Class.forName("pdx.dev.fbactors.settings.FbSettings");
 
             recorderField = flashbackActors.getField("RECORDER");
+            viewerField = takeRecorder.getDeclaredField("viewer");
+            viewerField.setAccessible(true);
             onAttackMethod = flashbackActors.getMethod("onAttack", UUID.class, ServerPlayer.class);
             isRecordingMethod = takeRecorder.getMethod("isRecording");
             isPerformerMethod = takeRecorder.getMethod("isPerformer", UUID.class);
