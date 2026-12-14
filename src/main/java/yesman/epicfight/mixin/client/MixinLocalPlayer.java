@@ -13,6 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import yesman.epicfight.api.client.camera.EpicFightCameraAPI;
 import yesman.epicfight.client.events.engine.ControlEngine;
 import yesman.epicfight.client.world.capabilites.entitypatch.player.LocalPlayerPatch;
+import yesman.epicfight.compat.flashback.FlashbackActorsCompat;
 import yesman.epicfight.compat.flashback.FlashbackCompat;
 import yesman.epicfight.network.EpicFightNetworkManager;
 import yesman.epicfight.network.client.CPUpdatePlayerInput;
@@ -32,15 +33,20 @@ public abstract class MixinLocalPlayer extends AbstractClientPlayer {
 		
 		if (localPlayerPatch != null) {
 			// In a Flashback replay the local player is the recorded entity and its keyboard input is empty.
-			// Keep the input values that the echoed SPUpdatePlayerInput packets placed on the patch instead.
-			if (!FlashbackCompat.isInReplay()) {
+			// Keep the input values that the echoed SPUpdatePlayerInput packets placed on the patch instead,
+			// except while a Flashback Actors take is being recorded: then the viewer is a live performer and
+			// the actor clone needs the current WALK/RUN/SNEAK input.
+			boolean inReplay = FlashbackCompat.isInReplay();
+			
+			if (!inReplay || FlashbackActorsCompat.isTakeRecording()) {
 				localPlayerPatch.dx = epicfight$entity.xxa;
 				localPlayerPatch.dz = epicfight$entity.zza;
 
 				// While a replay is being recorded, ask the server to echo the input back so the recorded player
-				// keeps its WALK/RUN/SNEAK living motion when the replay is played.
+				// keeps its WALK/RUN/SNEAK living motion when the replay is played. Inside an actor take the
+				// replay server is the echo target, and the local patch needs the values back as well.
 				EpicFightNetworkManager.sendToServer(new CPUpdatePlayerInput(epicfight$entity.getId(), epicfight$entity.zza, epicfight$entity.xxa,
-					epicfight$entity.isSprinting(), epicfight$entity.isCrouching(), FlashbackCompat.isRecording()));
+					epicfight$entity.isSprinting(), epicfight$entity.isCrouching(), FlashbackCompat.isRecording() || inReplay));
 			}
 		}
 	}

@@ -29,6 +29,7 @@ import yesman.epicfight.api.event.types.player.TogglePlayerModeEvent;
 import yesman.epicfight.api.utils.AttackResult;
 import yesman.epicfight.api.utils.math.MathUtils;
 import yesman.epicfight.api.utils.math.OpenMatrix4f;
+import yesman.epicfight.compat.flashback.FlashbackActorsCompat;
 import yesman.epicfight.gameasset.Animations;
 import yesman.epicfight.registry.entries.EpicFightAttributes;
 import yesman.epicfight.registry.entries.EpicFightExpandedEntityDataAccessors;
@@ -372,6 +373,12 @@ public abstract class PlayerPatch<T extends Player> extends LivingEntityPatch<T>
 	
 	@Override
 	public AttackResult attack(EpicFightDamageSource damageSource, Entity target, InteractionHand hand) {
+		// Flashback Actors only sees vanilla Player#attack. Epic Fight resolves damage here instead, so
+		// forward the hit to the actor take recorder while a take is being performed.
+		if (!this.isLogicalClient()) {
+			FlashbackActorsCompat.recordAttack(this.original, target);
+		}
+		
 		float fallDist = this.original.fallDistance;
 		boolean onGround = this.original.onGround();
 		boolean offhandValid = this.isOffhandItemValid();

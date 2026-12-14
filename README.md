@@ -78,6 +78,21 @@ For third-person replay shots, set `advanced.disableThirdPersonCancel` to `true`
 `config/flashback/flashback.json` — Flashback otherwise forces the replay camera back to first
 person — then press F5 inside the replay.
 
+### Flashback Actors
+
+Flashback Actors takes are supported on a best-effort basis:
+
+- Actor clones now derive WALK/RUN from their actual recorded movement, so takes animate even
+  though clones never receive the live movement-input packets.
+- Epic Fight attack animations are forwarded to the take recorder as swing events, because
+  Epic Fight cancels the vanilla swing. Enable **Actor combat** in the Flashback Actors settings
+  when the take should also register hits/damage; with combat off the swing is still recorded,
+  but targets are not damaged.
+- The clone replays a vanilla arm swing, not the exact Epic Fight weapon animation; Flashback
+  Actors has no public hook for custom attack animations yet.
+- Skill-data packets such as `epicfight:sheath` no longer throw when a replay restores a key
+  this client did not register.
+
 ### Filmmaker mode
 
 - The whole Epic Fight in-game HUD (stamina bar, skill icons, passives, charging bar) is hidden
@@ -204,6 +219,21 @@ pernah mengirim update tracking ke client yang merekam, karena itu perlu digemak
 Untuk shot replay sudut ketiga (third person), set `advanced.disableThirdPersonCancel` ke `true`
 di `config/flashback/flashback.json` — kalau tidak, Flashback memaksa kamera replay kembali ke
 first person — lalu tekan F5 di dalam replay.
+
+### Flashback Actors
+
+Take di Flashback Actors didukung secara best-effort:
+
+- Clone actor sekarang mengambil WALK/RUN dari gerakan rekamannya, jadi take tetap beranimasi
+  walaupun clone tidak pernah menerima paket input gerak secara live.
+- Animasi serangan Epic Fight diteruskan ke perekam take sebagai event swing, karena Epic Fight
+  membatalkan swing vanilla. Nyalakan **Actor combat** di setting Flashback Actors kalau take
+  juga perlu mencatat hit/damage; kalau combat mati, swing tetap terekam tetapi target tidak
+  menerima damage.
+- Clone memutar swing tangan vanilla, bukan animasi senjata Epic Fight yang persis sama;
+  Flashback Actors belum menyediakan hook publik untuk animasi serangan custom.
+- Paket skill-data seperti `epicfight:sheath` tidak lagi melempar error saat replay memulihkan
+  key yang belum terdaftar di client.
 
 ### Mode pembuat film
 

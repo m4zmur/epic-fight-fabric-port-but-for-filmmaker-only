@@ -5,6 +5,8 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import yesman.epicfight.api.animation.AnimationManager;
+import yesman.epicfight.api.animation.types.AttackAnimation;
+import yesman.epicfight.compat.flashback.FlashbackActorsCompat;
 import yesman.epicfight.network.client.CPAnimatorControl;
 import yesman.epicfight.network.client.CPChangePlayerMode;
 import yesman.epicfight.network.client.CPChangeSkill;
@@ -18,6 +20,7 @@ import yesman.epicfight.network.client.CPUpdatePlayerInput;
 import yesman.epicfight.network.common.BiDirectionalAnimationVariable;
 import yesman.epicfight.network.common.BiDirectionalSyncAnimationPositionPacket;
 import yesman.epicfight.network.common.BiDirectionalSyncEmoteSlots;
+import yesman.epicfight.network.common.AbstractAnimatorControl;
 import yesman.epicfight.network.server.SPAnimatorControl;
 import yesman.epicfight.network.server.SPModifyPlayerData;
 import yesman.epicfight.network.server.SPSetRemotePlayerSkill;
@@ -41,6 +44,12 @@ public interface EpicFightServerBoundPayloadHandler {
 	
 	static void handleAnimatorControl(final CPAnimatorControl data, final ServerPlayer player) {
 		EpicFightCapabilities.getUnparameterizedEntityPatch(player, ServerPlayerPatch.class).ifPresent(playerpatch -> {
+			if (data.action() == AbstractAnimatorControl.Action.PLAY && data.animation().get() instanceof AttackAnimation) {
+				// Epic Fight cancels vanilla swings, so Flashback Actors' LivingEntity#swing hook never
+				// fires. Record the swing here so actor takes replay the punch even on a whiff.
+				FlashbackActorsCompat.recordSwing(player);
+			}
+			
 			if (!data.isClientOnly()) {
 				data.animationVariables().forEach(animationVariable -> handleAnimationVariablePacket(animationVariable, player));
 				data.commonProcess(playerpatch);

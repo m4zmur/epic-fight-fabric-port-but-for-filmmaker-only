@@ -112,12 +112,29 @@ public interface EpicFightClientBoundPayloadHandler {
 			switch (data.workType()) {
 			case REGISTER -> {
 				Object value = data.skillDataKey().value().decode(data.buffer());
-				dataManager.registerData(data.skillDataKey());
+
+				if (!dataManager.hasData(data.skillDataKey())) {
+					dataManager.registerData(data.skillDataKey());
+				}
+
 				dataManager.setDataRawtype(data.skillDataKey(), value);
 			}
-			case REMOVE -> dataManager.removeData(data.skillDataKey());
+			case REMOVE -> {
+				// Some keys (e.g. epicfight:sheath) are deliberately not synchronized to remote players,
+				// so a replay can deliver MODIFY/REMOVE for a key this client never registered.
+				if (dataManager.hasData(data.skillDataKey())) {
+					dataManager.removeData(data.skillDataKey());
+				}
+			}
 			case MODIFY -> {
 				Object value = data.skillDataKey().value().decode(data.buffer());
+
+				// Replays restore packets for keys that only the recording client had registered.
+				// Register on demand instead of throwing "is unregistered." out of a network handler.
+				if (!dataManager.hasData(data.skillDataKey())) {
+					dataManager.registerData(data.skillDataKey());
+				}
+
 				dataManager.setDataRawtype(data.skillDataKey(), value);
 			}
 			}

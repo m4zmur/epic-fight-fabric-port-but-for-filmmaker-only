@@ -258,7 +258,15 @@ public class AbstractClientPlayerPatch<T extends AbstractClientPlayer> extends P
     }
 
     protected boolean isMoving() {
-        return Math.abs(this.dx) > 0.01F || Math.abs(this.dz) > 0.01F;
+        if (Math.abs(this.dx) > 0.01F || Math.abs(this.dz) > 0.01F) {
+            return true;
+        }
+
+        // Remote players normally receive SPUpdatePlayerInput echoes, but Flashback actors are rebuilt
+        // as plain remote players and never receive one. The vanilla walk animation is driven by their
+        // real horizontal motion (recorded actor frames or replay interpolation), so it is the only
+        // reliable WALK/RUN source for them. Keep the threshold above the idle decay tail.
+        return this.original.walkAnimation.speed() > 0.03F;
     }
 
     public void updateHeldItem(CapabilityItem mainHandCap, CapabilityItem offHandCap) {
