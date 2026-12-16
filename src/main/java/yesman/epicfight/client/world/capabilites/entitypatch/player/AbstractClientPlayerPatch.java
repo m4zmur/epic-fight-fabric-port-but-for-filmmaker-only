@@ -55,6 +55,7 @@ public class AbstractClientPlayerPatch<T extends AbstractClientPlayer> extends P
     private Item prevHeldItem;
     private Item prevHeldItemOffHand;
     protected EpicSkins epicSkinsInformation;
+    private float filteredWalkSpeed;
 
     public AbstractClientPlayerPatch(T entity) {
         super(entity);
@@ -259,14 +260,20 @@ public class AbstractClientPlayerPatch<T extends AbstractClientPlayer> extends P
 
     protected boolean isMoving() {
         if (Math.abs(this.dx) > 0.01F || Math.abs(this.dz) > 0.01F) {
+            this.filteredWalkSpeed = 0.0F;
             return true;
         }
 
-        // Remote players normally receive SPUpdatePlayerInput echoes, but Flashback actors are rebuilt
-        // as plain remote players and never receive one. The vanilla walk animation is driven by their
-        // real horizontal motion (recorded actor frames or replay interpolation), so it is the only
-        // reliable WALK/RUN source for them. Keep the threshold above the idle decay tail.
-        return this.original.walkAnimation.speed() > 0.03F;
+        // Remote players normally receive SPUpdatePlayerInput echoes, but Flashback rebuilds its replay
+        // player and actor clones as plain remote players that never get one. Their vanilla walk
+        // animation is driven by the real horizontal motion (recorded frames or replay interpolation),
+        // so it is the only WALK/RUN source available. It is averaged again here because replay frames
+        // arrive unevenly: a single dropped tick would otherwise flip the living motion on and off and
+        // make the pose flicker.
+        float walkSpeed = this.original.walkAnimation.speed();
+        this.filteredWalkSpeed = this.filteredWalkSpeed * 0.5F + walkSpeed * 0.5F;
+
+        return this.filteredWalkSpeed > 0.03F;
     }
 
     public void updateHeldItem(CapabilityItem mainHandCap, CapabilityItem offHandCap) {

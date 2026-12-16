@@ -867,8 +867,11 @@ public final class EpicFightCameraAPI {
     @ApiStatus.Internal
     public BuildCameraTransform.Pre setupCamera(Camera camera, float partialTick) {
         BuildCameraTransform.Pre buildCameraEventPre = new BuildCameraTransform.Pre(this, camera, partialTick);
+        Entity cameraEntity = camera.getEntity();
 
-        if (!camera.getEntity().is(this.minecraft.player)) {
+        // Flashback sets up the camera while a replay loads or unloads, and in those frames there is
+        // no camera entity at all. Dereferencing it crashed the client, so fall back to the vanilla setup.
+        if (cameraEntity == null || !cameraEntity.is(this.minecraft.player)) {
             buildCameraEventPre.cancel();
             return buildCameraEventPre;
         }
